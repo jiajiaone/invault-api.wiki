@@ -102,9 +102,83 @@ body参数
 ![](https://uploader.shimo.im/f/J62o8XeLkwoiC603.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMjY5MTksImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzI2NjE5LCJ1c2VySWQiOjcwNjg4NDI1fQ.vhvi12LTr9hRu1vBJFb8DenzYmLQQoe97raENe3LUsA)
 
 
+# 接口详情说明
+## 资产&地址
+### 查询钱包下资产列表(queryAssets)
+#### 请求参数
 
+|名称|类型|长度|是否必填|说明|
+|--|--|--|--|--|
+|jsonrpc  |String  |32|Y  |指定JSON-RPC协议版本的字符串，必须准确写为“2.0” |
+|method |String  |32|Y  |要调用方法名称的字符串， |
+|id |String  |32|Y  |已建立客户端的唯一标识id，值必须包含一个字符串、数值或NULL空值。如果不包含该成员则被认定为是一个通知。该值一般不为NULL，若为数值则不应该包含小数。 |
+|params |JSONObject  |32|N  |调用方法所需要的结构化参数值，该成员参数可以被省略。 |
 
+#### 请求参数样例
+```
+{
+    "jsonrpc": "2.0",
+    "method": "queryAssets",
+    "id": "1",
+    "params": {
+    }
+}
+```
 
-|名称|类型|描述|
+#### 响应结果
+|属性|类型|描述|
 |--|--|--|
-|externalOrderId  |String  |托管平台交易唯一ID  |
+|assetList |String  |参数集合  |
+|status |String  |状态：0:正常 1:冻结  |
+
+**assetList详细说明**:
+|属性|类型|描述|
+|--|--|--|
+|assetCode|String  |资产简称（唯一）  |
+|fullLogoUrl |String  |图标  |
+|assetName |String  |资产名称  |
+|canDeposit |bool |充值状态：true-开启，false-关闭  |
+|canWithdraw |bool |提现状态：true-开启，false-关闭  |
+|amountUsable |String  |资产可用余额  |
+|amountFrozen |String  |资产冻结余额  |
+|amountAll |String  |资产总余额  |
+
+#### 响应结果样例
+```
+{
+    "jsonrpc": "2.0",
+    "method": "queryAssets",
+    "result": {
+        "status": 0,
+        "assetList": [
+            {
+                "assetCode": "CLV",
+                "fullLogoUrl": "https://cdn.superwalletcustody.space/coin-icons/86.png",
+                "assetName": "CLV",
+                "canDeposit": true,
+                "canWithdraw": true,
+                "amountUsable": "65.068000000000000000",
+                "amountFrozen": "0",
+                "amountAll": "65.068000000000000000"
+            },
+            {
+                "assetCode": "BNB",
+                "fullLogoUrl": "https://cdn.superwalletcustody.space/coin-icons/1.png",
+                "assetName": "BNB",
+                "canDeposit": false,
+                "canWithdraw": false,
+                "amountUsable": "31.068000000000000000",
+                "amountFrozen": "21.068000000000000000",
+                "amountAll": "52.136000000000000000"
+            }
+        ]
+    },
+    "id": 7030,
+    "error": null
+}
+```
+
+
+
+
+
