@@ -722,7 +722,7 @@ body参数
 }
 ```
 
-## 验证地址合法性(checkAddress)
+### 验证地址合法性(checkAddress)
 
 描述：可用此接口验证某地址是否为一个合法地址，部分币需要验证Memo是否合法（如XRP,XLM）
 
@@ -735,7 +735,7 @@ body参数
 |id|String|10|Y|已建立客户端的唯一标识id，值必须包含一个字符串、数值或NULL空值。如果不包含该成员则被认定为是一个通知。该值一般不为NULL，若为数值则不应该包含小数。|
 |params|JSONObject|    |N|调用方法所需要的结构化参数值，该成员参数可以被省略。|
 
-### **params参数详情:**
+**params参数详情:**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -743,7 +743,7 @@ body参数
 |address|String|128|Y|地址|
 |memo|String|256|N|memo|
 
-### 请求参数样例:
+#### 请求参数样例:
 
 ```json
 {
@@ -758,7 +758,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -782,13 +782,13 @@ body参数
 }
 ```
 
-## 获取充值地址(getDepositAddress)
+### 获取充值地址(getDepositAddress)
 
 业务描述：获取新的充值地址；
 
 对于memo币种，每次返回新的memo
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -797,14 +797,14 @@ body参数
 |id|String|10|Y|已建立客户端的唯一标识id，值必须包含一个字符串、数值或NULL空值。如果不包含该成员则被认定为是一个通知。该值一般不为NULL，若为数值则不应该包含小数。|
 |params|JSONObject|    |N|调用方法所需要的结构化参数值，该成员参数可以被省略。|
 
-### **params参数详情:**
+**params参数详情:**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
 |coinCode |String|32|Y|币种简称|
 |limit|long|13|N|获取地址数量；<br>默认是 1<br>最大100|
 
-### 请求参数样例:
+#### 请求参数样例:
 
 ```json
 {
@@ -818,7 +818,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -905,11 +905,11 @@ body参数
 }
 ```
 
-# 提币
+## 提币
 
-## 发起提币申请(withdrawApply)
+### 发起提币申请(withdrawApply)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -937,7 +937,7 @@ body参数
     }
 }
 ```
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -969,10 +969,9 @@ body参数
 }
 ```
 
-## 
-## 根据请求订单号获取提币交易详情(queryByReqOrderId)
+### 根据请求订单号获取提币交易详情(queryByReqOrderId)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -989,7 +988,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1050,11 +1049,11 @@ body参数
 }
 ```
 
-# 交易查询
+## 交易查询
 
-## 通过时间查询获取已确认交易记录列表(transactions)
+### 通过时间查询获取已确认交易记录列表(transactions)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -1077,7 +1076,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 #### 充值/提币
 
@@ -1167,9 +1166,9 @@ body参数
 ---
 
 
-## 根据订单号获取已确认交易详情(transactionById)
+### 根据订单号获取已确认交易详情(transactionById)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -1188,7 +1187,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1252,9 +1251,9 @@ body参数
 ---
 
 
-## 通过时间查询获取确认中交易记录(pendingTransactions)
+### 通过时间查询获取确认中交易记录(pendingTransactions)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -1278,7 +1277,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1394,9 +1393,9 @@ body参数
     "error": null
 }
 ```
-## 根据id获取确认中的交易详情(pendingTransactionById)
+### 根据id获取确认中的交易详情(pendingTransactionById)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -1415,9 +1414,9 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
-#### 充值/提币:
+##### 充值/提币:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1482,9 +1481,9 @@ body参数
 }
 ```
 
-## 通过txHash 查询交易(transactionByTxHash)
+### 通过txHash 查询交易(transactionByTxHash)
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -1502,7 +1501,7 @@ body参数
     }
 }
 ```
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1564,12 +1563,9 @@ body参数
 ```
 
 
+### 获取交易区块高度(blockHeight)
 
-
-
-## 获取交易区块高度(blockHeight)
-
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -1584,7 +1580,7 @@ body参数
     }
 }
 ```
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1592,84 +1588,83 @@ body参数
 |blockHeight|String|区块高度|
 |chainCoin|String|主网币|
 
-
-```json
+```
 {
-    "jsonrpc": "2.0",
-    "method": "blockHeight",
-    "result": [
-        {
-            "coinCode": "ETH",
-            "blockHeight": "11258460",
-            "chainCoin": "ETH"
-        },
-        {
-            "coinCode": "USDT_ERC20",
-            "blockHeight": "11258460",
-            "chainCoin": "ETH"
-        },
-        {
-            "coinCode": "BNB_BSC",
-            "blockHeight": "13358248",
-            "chainCoin": "BSC"
-        },
-        {
-            "coinCode": "BTC",
-            "blockHeight": "0",
-            "chainCoin": "BTC"
-        },
-        {
-            "coinCode": "USDT_TRC20",
-            "blockHeight": "34641725",
-            "chainCoin": "TRX"
-        },
-        {
-            "coinCode": "TRX",
-            "blockHeight": "34641725",
-            "chainCoin": "TRX"
-        },
-        {
-            "coinCode": "CLV",
-            "blockHeight": "0",
-            "chainCoin": "CLV"
-        },
-        {
-            "coinCode": "BSC",
-            "blockHeight": "13358248",
-            "chainCoin": "BSC"
-        },
-        {
-            "coinCode": "BTT",
-            "blockHeight": "34641725",
-            "chainCoin": "TRX"
-        },
-        {
-            "coinCode": "JUST",
-            "blockHeight": "34641725",
-            "chainCoin": "TRX"
-        },
-        {
-            "coinCode": "DOT",
-            "blockHeight": "7568448",
-            "chainCoin": "DOT"
-        },
-        {
-            "coinCode": "WND",
-            "blockHeight": "7865213",
-            "chainCoin": "WND"
-        },
-        {
-            "coinCode": "ATOM",
-            "blockHeight": "7806558",
-            "chainCoin": "ATOM"
-        }
-    ],
-    "id": 86,
-    "error": null
+    "jsonrpc": "2.0",
+    "method": "blockHeight",
+    "result": [
+        {
+            "coinCode": "ETH",
+            "blockHeight": "11258460",
+            "chainCoin": "ETH"
+        },
+        {
+            "coinCode": "USDT_ERC20",
+            "blockHeight": "11258460",
+            "chainCoin": "ETH"
+        },
+        {
+            "coinCode": "BNB_BSC",
+            "blockHeight": "13358248",
+            "chainCoin": "BSC"
+        },
+        {
+            "coinCode": "BTC",
+            "blockHeight": "0",
+            "chainCoin": "BTC"
+        },
+        {
+            "coinCode": "USDT_TRC20",
+            "blockHeight": "34641725",
+            "chainCoin": "TRX"
+        },
+        {
+            "coinCode": "TRX",
+            "blockHeight": "34641725",
+            "chainCoin": "TRX"
+        },
+        {
+            "coinCode": "CLV",
+            "blockHeight": "0",
+            "chainCoin": "CLV"
+        },
+        {
+            "coinCode": "BSC",
+            "blockHeight": "13358248",
+            "chainCoin": "BSC"
+        },
+        {
+            "coinCode": "BTT",
+            "blockHeight": "34641725",
+            "chainCoin": "TRX"
+        },
+        {
+            "coinCode": "JUST",
+            "blockHeight": "34641725",
+            "chainCoin": "TRX"
+        },
+        {
+            "coinCode": "DOT",
+            "blockHeight": "7568448",
+            "chainCoin": "DOT"
+        },
+        {
+            "coinCode": "WND",
+            "blockHeight": "7865213",
+            "chainCoin": "WND"
+        },
+        {
+            "coinCode": "ATOM",
+            "blockHeight": "7806558",
+            "chainCoin": "ATOM"
+        }
+    ],
+    "id": 86,
+    "error": null
 }
 ```
 
-## 通过BlockHeight查询交易(transactionByBlockHeight)
+### 通过BlockHeight查询交易(transactionByBlockHeight)
 
 #### **请求参数：**
 
