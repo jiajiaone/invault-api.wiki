@@ -15,37 +15,81 @@
 1. 下载工具SDK-java-sdk-v1，[下载地址](https://github.com/jiajiaone/invault-api/blob/main/java-sdk-v1.jar)
 2. 加载至项目中使用工具类中RSAUtils.genKeyPair方法生成公私钥
 
-sdk中密钥生成示例:详情可以看sdk中GenerateDemo类
+sdk中密钥生成示例:**详情可以看sdk中GenerateDemo类**
 
-`
-
+```
 public class GenerateDemo {
-
     public static void main(String[] args) {
-
         // 1.生成公私密钥对,仅生成一次即可
-
         Map<String,String> keyMap = RSAUtils.genKeyPair();
-
         // 获取私钥，用于加密信息
-
         String privateKey = keyMap.get("privateKey");
-
         System.out.println("随机生成的私钥为:" + privateKey);
-
         // 获取公钥，用于平台绑定
-
         String publicKey = keyMap.get("publicKey");
-
         System.out.println("随机生成的公钥为:" + publicKey);
-
     }
+}
+```
 
-}`
+执行结果：
 
+随机生成的私钥为:MIIEvgIBADANBgkqhk......................
 
+随机生成的公钥为:MIIBIjANBgkqhkiG9w................
 
+# 签名算法-RSA
 
+利用生成的公私钥进行签名验证，
+1. 私钥加签
+1. 公钥验签
 
+# JSON-RPC 2.0 规范
+为了方便对接采用JSON-RPC 2.0规范，工具SDK中已提供封装方法和使用说明类：**RPCResult**
 
+规范详情可见，[文档说明手册](https://www.jsonrpc.org/specification)
 
+# 参数生成示例
+**详情可以看sdk中ApplyDemo类**
+```
+public class ApplyDemo {
+    /**
+     * 假设生成私钥如下
+     */
+    private static String privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFA...........";
+    /**
+     * 完成api设置，保存公钥后平台返回key如下
+     */
+    private static String keyStr = "83c846b2433348da837b3aeb2e76fea6";
+    public static void main(String[] args) {
+        // DemoMessage为参数实体
+        DemoMessage message = new DemoMessage();
+        message.setName("小明");
+        message.setAge(18);
+        message.setAddress("上海市");
+        
+        // 符合JSON-RPC 2.0 ， queryAssetList为每个接口的method
+        RPCResult rpcResult = RPCResult.placeDate("queryAssets",message);
+        
+        // 转化为json字符串
+        String data = JSON.toJSONString(rpcResult);
+        
+        System.out.println("header头部信息~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        Long timeStamp = SignUtils.getCurrentTimestamp();
+        System.out.println("当前时间戳:"+ timeStamp);
+        System.out.println("平台返回key:"+ keyStr);
+        
+        // 生成签名--
+        String sign = SignUtils.sign(privateKey,data);
+        System.out.println("生成签名:"+sign);
+        System.out.println("body信息~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("正常参数:"+data);
+    }
+}
+```
+
+# 交易时序图
+## 充值流程
+![充值流程](https://uploader.shimo.im/f/MjzSGQ7FaQglEa8J.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMTU2ODIsImciOiJXZ2NKeEhxZEpoM3Y4ZHc5IiwiaWF0IjoxNjM1MzE1MzgyLCJ1c2VySWQiOjcwNjg4NDI1fQ.H5jVtSmwLMfuG4hujHESrzr35b6tej9IidZxn7Vvul8)
+## 提币流程
+![提币流程](https://uploader.shimo.im/f/FllVIz9f7MUcBp5i.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMTU2ODIsImciOiJXZ2NKeEhxZEpoM3Y4ZHc5IiwiaWF0IjoxNjM1MzE1MzgyLCJ1c2VySWQiOjcwNjg4NDI1fQ.H5jVtSmwLMfuG4hujHESrzr35b6tej9IidZxn7Vvul8)
