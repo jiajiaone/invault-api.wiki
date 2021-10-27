@@ -312,15 +312,111 @@ body参数
 |displayDecimals |String  |展示精度  |
 |canDeposit |bool  |充值状态：true-开启，false-关闭  |
 |canWithdraw |bool  |提现状态：true-开启，false-关闭  |
-|coinName |String  |币种名称  |
-|coinName |String  |币种名称  |
-|coinName |String  |币种名称  |
+|network |String  |主网类型:OMNI/ERC20/TRC20/BEP20  |
+|chainCoin |String  |主网币  |
+|feeCoin |String  |手续费币种  |
+|feeBusiness |String  |业务手续费(具体数量)  |
+|feeTransaction |String  |交易矿工费  |
+|withdrawMin |String  |币种最小提币额  |
+|depositMin |String  |币种最小充值额  |
+|withdrawMax |String  |币种单笔最大提币额  |
+|tokenAddress |String  |币种可能有的合约地址 (主链币为null)  |
+|isToken |bool |是子币  |
+|isMemo |bool |判断是否有memo  |
+|memoRegex |String  |memo正则  |
+|chainType |String  |共享地址链类型:（ERC20，BEP20）= ETH|
+|confirmations |Long  |区块确认数  |
+|amountUsable |String  |币种可用余额  |
+|amountFrozen |String  |币种冻结余额  |
+|amountAll |String  |币种总余额  |
+|addressRegex |String  |地址正则  |
+|label |String  |标签  |
 
+#### 响应结果样例
+```
+{
+    "jsonrpc": "2.0",
+    "method": "queryCoins",
+    "result": [
+        {
+            "assetCode": "CLV",
+            "fullLogoUrl": "https://cdn.superwalletcustody.space/coin-icons/86.png",
+            "coinCode": "CLV",
+            "coinName": "CLV",
+            "coinAlias": "CLV",
+            "networkName": "",
+            "decimals": 18,
+            "displayDecimals": 8,
+            "network": "CLV",
+            "chainCoin": "CLV",
+            "feeCoin": "CLV",
+            "feeBusiness": "0.001000000000000000",
+            "withdrawMin": 0.020000000000000000,
+            "depositMin": 0.020000000000000000,
+            "withdrawMax": 111111111111.000000000000000000,
+            "tokenAddress": "CLV",
+            "isToken": false,
+            "isMemo": false,
+            "memoRegex": "",
+            "chainType": "CLV",
+            "confirmations": null,
+            "addressRegex": "^[5][a-km-zA-HJ-NP-Z1-9]{46,48}$",
+            "label": "",
+            "amountUsable": "65.068000000000000000",
+            "amountFrozen": null,
+            "amountAll": "65.068000000000000000",
+            "canDeposit": true,
+            "canWithdraw": true
+        },
+        {
+            "assetCode": "BNB",
+            "fullLogoUrl": "https://cdn.superwalletcustody.space/coin-icons/1.png",
+            "coinCode": "BSC",
+            "coinName": "BSC",
+            "coinAlias": "BSC",
+            "networkName": "Binance Smart Chain(BSC)",
+            "decimals": 18,
+            "displayDecimals": 5,
+            "network": "BSC",
+            "chainCoin": "BSC",
+            "feeCoin": "BSC",
+            "feeBusiness": "0.010000000000000000",
+            "withdrawMin": 0.020000000000000000,
+            "depositMin": 0.010000000000000000,
+            "withdrawMax": 100.000000000000000000,
+            "tokenAddress": "",
+            "isToken": false,
+            "isMemo": true,
+            "memoRegex": "12121222",
+            "chainType": "ETH",
+            "confirmations": 0.020000000000000000,
+            "addressRegex": "^0x[a-fA-F0-9]{40}$",
+            "label": "tag",
+            "amountUsable": "31.068000000000000000",
+            "amountFrozen": "21.068000000000000000",
+            "amountAll": "52.136000000000000000",
+            "canDeposit": false,
+            "canWithdraw": false
+        }
+    ],
+    "id": 1074,
+    "error": null
+}
+```
 
+### 查询钱包下指定币种详情(queryCoinByCode)
+#### 请求参数
+|名称|类型|长度|是否必填|说明|
+|--|--|--|--|--|
+|jsonrpc  |String  |32|Y  |指定JSON-RPC协议版本的字符串，必须准确写为“2.0” |
+|method |String  |32|Y  |要调用方法名称的字符串， |
+|id |String  |32|Y  |已建立客户端的唯一标识id，值必须包含一个字符串、数值或NULL空值。如果不包含该成员则被认定为是一个通知。该值一般不为NULL，若为数值则不应该包含小数。 |
+|params |JSONObject  |32|N  |调用方法所需要的结构化参数值，该成员参数可以被省略。 |
 
-
-
-
+**params参数详情**
+|名称|类型|长度|是否必填|说明|
+|--|--|--|--|--|
+|coinCode  |String  |32|Y  |币种简称 |
 
 
 
