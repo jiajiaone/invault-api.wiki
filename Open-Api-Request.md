@@ -529,27 +529,26 @@ body参数
 
 #### 请求参数样例:
 ```json
-
 {
-    "id":4763,
-    "jsonrpc":"2.0",
-    "method":"queryAddressesByCoinCode",
-    "params":{
-        "coinCode":"CLV"
-    }
+    "id":4763,
+    "jsonrpc":"2.0",
+    "method":"queryAddressesByCoinCode",
+    "params":{
+        "coinCode":"CLV"
+    }
 }
 ```
 
 ```json
 {
-    "jsonrpc":"2.0",
-    "method":"queryAddresssByCoinCode",
-    "id":1,
-    "params":{
-        "coinCode":"BSC",
-        "pageSize":"100",
-        "pageNum":"1"
-    }
+    "jsonrpc":"2.0",
+    "method":"queryAddresssByCoinCode",
+    "id":1,
+    "params":{
+        "coinCode":"BSC",
+        "pageSize":"100",
+        "pageNum":"1"
+    }
 }
 ```
 
@@ -808,13 +807,13 @@ body参数
 
 ```json
 {
-    "id":7909,
-    "jsonrpc":"2.0",
-    "method":"getDepositAddress",
-    "params":{
-        "coinCode":"CLV",
-        "limit":2
-    }
+    "id":7909,
+    "jsonrpc":"2.0",
+    "method":"getDepositAddress",
+    "params":{
+        "coinCode":"CLV",
+        "limit":2
+    }
 }
 ```
 
@@ -923,18 +922,18 @@ body参数
 
 ```json
 {
-    "id":2732,
-    "jsonrpc":"2.0",
-    "method":"withdrawApply",
-    "params":{
-        "address":"5DC6vUJrjFrig5rdiUPWdnbruKNbovXbt3WdycK1zpe99LvF",
-        "amount":"1",
-        "coinCode":"CLV",
-         "tokenAddress":"CLV",
-        "request_order_id":"unique_12345",
-        "memo":"918303154",
+    "id":2732,
+    "jsonrpc":"2.0",
+    "method":"withdrawApply",
+    "params":{
+        "address":"5DC6vUJrjFrig5rdiUPWdnbruKNbovXbt3WdycK1zpe99LvF",
+        "amount":"1",
+        "coinCode":"CLV",
+         "tokenAddress":"CLV",
+        "request_order_id":"unique_12345",
+        "memo":"918303154",
         "timestamp":"123456789123"
-    }
+    }
 }
 ```
 #### 响应结果:
@@ -979,12 +978,12 @@ body参数
 
 ```json
 {
-    "id":3088,
-    "jsonrpc":"2.0",
-    "method":"queryByReqOrderId",
-    "params":{
-        "reqOrderId":"unique_12345"
-    }
+    "id":3088,
+    "jsonrpc":"2.0",
+    "method":"queryByReqOrderId",
+    "params":{
+        "reqOrderId":"unique_12345"
+    }
 }
 ```
 
@@ -1065,14 +1064,14 @@ body参数
 
 ```json
 {
-    "id":2041,
-    "jsonrpc":"2.0",
-    "method":"transactions",
-    "params":{
-        "address":"",
-        "coinCode":"CLV",
-        "orderType":"withdraw"
-    }
+    "id":2041,
+    "jsonrpc":"2.0",
+    "method":"transactions",
+    "params":{
+        "address":"",
+        "coinCode":"CLV",
+        "orderType":"withdraw"
+    }
 }
 ```
 
@@ -1492,13 +1491,13 @@ body参数
 
 ```json
 {
-    "jsonrpc":"2.0",
-    "method":"transactionByTxHash",
-    "id":1,
-    "params":{
-        "coinCode":"ETH",
-        "txHash":"0x869d061d9159b6ba6afd5e06da32cc571576a4b833162b544ff3d480c5fee07f"
-    }
+    "jsonrpc":"2.0",
+    "method":"transactionByTxHash",
+    "id":1,
+    "params":{
+        "coinCode":"ETH",
+        "txHash":"0x869d061d9159b6ba6afd5e06da32cc571576a4b833162b544ff3d480c5fee07f"
+    }
 }
 ```
 #### 响应结果:
