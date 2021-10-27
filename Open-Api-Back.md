@@ -186,3 +186,238 @@
 **描述**：当提币订单成功后出现回滚，IV系统会将订单的业务状态和链上状态推送给对接方，
 
 当回滚订单状态人工处理好后也重新推送给对接方。对接方收到回滚订单通知后需要进行处理
+
+#### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+#### 请求参数样例
+~~~
+{
+	"amount": 0.000300000000000000,
+	"approveStatus": 0,
+	"assetCode": "ETH",
+	"blockHash": "0x1da7ebb2e6fc1944ee2d1eca06828380ba69faf5a5da2d7bff8da8910626e158",
+	"blockHeight": 11258060,
+	"chainCoin": "ETH",
+	"coinCode": "ETH",
+	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+	"createTime": 1634626127000,
+	"createUser": "1a470c5cc8dd405f95dd6b674c8d3660",
+	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+	"del": false,
+	"externalOrderId": "LXT123",
+	"feeCoin": "ETH",
+	"fromAddress": "0xfb91a25e3bc90e1ec15e919c3e2a6a06aff2b1ed",
+	"id": 232,
+	"memo": "ee",
+	"operMemo": "区块回滚导致需要人工处理",
+	"operStatus": 4,
+	"operTime": 1634628246000,
+	"operUserNo": "Admin",
+	"orderAmount": 0.000400000000000000,
+	"orderFee": 0.000100000000000000,
+	"orderNumber": "O1450353213868867584",
+	"orderStatus": 1,
+	"orderTime": 1634626127097,
+	"orderType": "withdraw",
+	"spaceNo": "SP1450305044011286528",
+	"toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767",
+	"tradeType": "default_trade",
+	"transactionFee": 0.000235300000000000,
+	"transactionHash": "0xc92b32d7914e0bd24cc01c94c3d76b5fb285ecd57222c830d1a70efd53559ad6",
+	"transactionIndex": 15,
+	"transactionStatus": -1/0/1/2,
+	"updateTime": 1634633173000
+}
+~~~
+
+### 充值最终通知
+描述：对于充值交易成功的消息，IV系统推送采用至少成功一次的策略,推送充值订单包括链上订单和内部订单。当对接方收到IV系统 的通知之后, 需要根据里面具体的 Id 字段调用 IV交易查询接口, 才能够确认交易的正确性，不能仅依靠通知接口入账出账。
+
+#### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+#### 请求参数样例
+~~~
+{
+	"amount": 0.001000000000000000,
+	"approveStatus": 0,
+	"assetCode": "ETH",
+	"blockHash": "0x787ceb7fdbf560302b61a9e941c5ac6dbbb8defa6898fd8f6ef63da0474fbb8d",
+	"blockHeight": 11258273,
+	"chainCoin": "ETH",
+	"coinCode": "ETH",
+	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+	"createTime": 1634634112000,
+	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+	"del": false,
+	"entryStatus": 1,
+	"fromAddress": "0x1aad273b323cd917128063b0e7a095cf578e65e8",
+	"id": 104,
+	"operStatus": 0,
+	"orderNumber": "O1450386780896362496",
+	"orderStatus": 1,
+	"orderTime": 1634634563327,
+	"orderType": "deposit",
+	"spaceNo": "SP1450344270211842048",
+	"toAddress": "0x5103b0c02dc6e910719cf2a50919e23cadbacacd",
+	"tokenAddress": "-",
+	"tradeType": "default_trade",
+	"transactionFee": 0.000072750000000000,
+	"transactionHash": "0x1ff6569e4a3a9a39b720758e4901426298ab580d11a3867c361d78b900b50501",
+	"transactionIndex": 7,
+	"transactionStatus": 1,
+	"transactionType": "deposit",
+	"transferType": "transfer_out",
+	"updateTime": 1634636452000
+}
+~~~
+
+### 充值回滚通知
+描述：当充值订单成功后出现回滚，IV系统会将订单的业务状态和链上状态推送给对接方，
+
+当回滚订单状态人工处理好后也重新推送给对接方。对接方收到回滚订单通知后需要进行处理
+
+#### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+#### 请求参数样例
+~~~
+{
+	"amount": 1.000000000000000000,
+	"approveStatus": 0,
+	"assetCode": "ETH",
+	"blockHash": "0x174af6b12a8d9e041914102751c27e3dd6d7d43b9dd7ebb55adbc481354d7b11",
+	"blockHeight": 13189073,
+	"chainCoin": "ETH",
+	"coinCode": "ETH",
+	"companyUuid": "6cfc18d2262f4b08aa413bcc92074a37",
+	"createTime": 1628599233000,
+	"customerUuid": "c3c43604b67c4395bbf948a9dd2aaf5b",
+	"del": false,
+	"entryStatus": 0,
+	"fromAddress": "0x4734537B23F023ccacCe02972084dc0102183834",
+	"id": 7,
+	"memo": "memo-test",
+	"operMemo": "",
+	"operStatus": 4,
+	"operUserNo": "admin",
+	"orderNumber": "O1425074584968757248",
+	"orderStatus": 1,
+	"orderTime": 1234567890123,
+	"orderType": "deposit",
+	"spaceNo": "A2w1",
+	"toAddress": "0x4734537B23F023ccacCe02972084dc0102183834",
+	"tokenAddress": "address-test",
+	"tradeType": "default_trade",
+	"transactionFee": 0E-18,
+	"transactionHash": "0x636d54821f9ef6e4332d6d23a6a4f8105aa03c952f645524d5321daafea49556",
+	"transactionIndex": 19,
+	"transactionStatus": 2,
+	"transactionType": "deposit",
+	"transferType": "transfer_out",
+	"updateTime": 1632555476000
+}
+~~~
+
+### 充值未确认通知
+描述：对于交易进行中的消息，IV系统只会推送一次，不会依赖对接方返回结果重复推送。获取交易成功前的中间状态（确认数变化），您可以在 https://shimo.im/docs/qXDppDpqvTC9PYgX#anchor-Ad9P 获取区块高度接口请求。
+
+#### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+#### 请求参数样例
+~~~
+{
+	"amount": 0.001000000000000000,
+	"approveStatus": 0,
+	"assetCode": "ETH",
+	"blockHash": "0x787ceb7fdbf560302b61a9e941c5ac6dbbb8defa6898fd8f6ef63da0474fbb8d",
+	"blockHeight": 11258273,
+	"chainCoin": "ETH",
+	"coinCode": "ETH",
+	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+	"entryStatus": 0,
+	"fromAddress": "0x1aad273b323cd917128063b0e7a095cf578e65e8",
+	"id": 104,
+	"operStatus": 0,
+	"orderNumber": "O1450386780896362496",
+	"orderStatus": 0,
+	"orderTime": 1634634563327,
+	"orderType": "deposit",
+	"spaceNo": "SP1450344270211842048",
+	"toAddress": "0x5103b0c02dc6e910719cf2a50919e23cadbacacd",
+	"tokenAddress": "-",
+	"tradeType": "default_trade",
+	"transactionFee": 0.000072750000000000,
+	"transactionHash": "0x1ff6569e4a3a9a39b720758e4901426298ab580d11a3867c361d78b900b50501",
+	"transactionIndex": 7,
+	"transactionStatus": 1,
+	"transactionType": "deposit"
+}
+~~~
+
+### 请求返回结果
+网络通讯成功标识：200
+其余均为失败
+
+业务成功标识
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+
+~~~
+{
+    "result": "success"
+}
+~~~
+
+业务失败标识
+|--|--|--|
+|  |  |  |
+
+~~~
+{
+    "error":"fail",
+    "message":"fail messag"
+}
+~~~
+
+### 使用示例
+目前平台仅支持POST方法访问
+
+~~~
+@RestController
+@RequestMapping("open")
+public class OpenBackControlle {
+    // 假设平台生成公钥如下
+    public static final String PUBLICKEY = "MIIBIjANBgkqhkiG9w0BA.......";
+    
+    @PostMapping("/test")
+    public void message(@RequestHeader String timeStamp,@RequestHeader String sign,@RequestBody String message){
+        // 验证签名--timeStamp：时间戳，sing为签名，message：json字符串
+        Boolean result = SignUtils.verifySign(message,sign,PUBLICKEY);
+        System.out.println("验签结果:"+result);
+        // 下面执行业务逻辑即可
+    }
+}
+~~~
+
+2.根据上方示例可得访问的路劲：https：//域名/open/test
+将其放入回调请求地址即可
+
+
+
