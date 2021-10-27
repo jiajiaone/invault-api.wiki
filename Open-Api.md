@@ -90,6 +90,6 @@ public class ApplyDemo {
 
 # 交易时序图
 ## 充值流程
-![充值流程](https://uploader.shimo.im/f/MjzSGQ7FaQglEa8J.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMTU2ODIsImciOiJXZ2NKeEhxZEpoM3Y4ZHc5IiwiaWF0IjoxNjM1MzE1MzgyLCJ1c2VySWQiOjcwNjg4NDI1fQ.H5jVtSmwLMfuG4hujHESrzr35b6tej9IidZxn7Vvul8)
+
 ## 提币流程
-![提币流程](https://uploader.shimo.im/f/FllVIz9f7MUcBp5i.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMTU2ODIsImciOiJXZ2NKeEhxZEpoM3Y4ZHc5IiwiaWF0IjoxNjM1MzE1MzgyLCJ1c2VySWQiOjcwNjg4NDI1fQ.H5jVtSmwLMfuG4hujHESrzr35b6tej9IidZxn7Vvul8)
+
