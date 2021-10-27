@@ -1182,13 +1182,13 @@ body参数
 
 ```json
 {
-    "id":9623,
-    "jsonrpc":"2.0",
-    "method":"transactionById",
-    "params":{
-        "custodyOrderId":"O1421117489923751936",
-        "orderType":"deposit"
-    }
+    "id":9623,
+    "jsonrpc":"2.0",
+    "method":"transactionById",
+    "params":{
+        "custodyOrderId":"O1421117489923751936",
+        "orderType":"deposit"
+    }
 }
 ```
 
