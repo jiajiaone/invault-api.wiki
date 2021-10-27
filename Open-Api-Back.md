@@ -152,10 +152,30 @@
 |--|--|--|
 |custodyOrderId  |String  |托管平台交易唯一ID  |
 |coinCode   |String  |币种简称  |
-|coinCode   |String  |币种简称  |
-|coinCode   |String  |币种简称  |
-|coinCode   |String  |币种简称  |
-|coinCode   |String  |币种简称  |
+|coinName   |String  |币种名称  |
+|assetCode    |String  |币种简称  |
+|coinCode   |String  |资产简称  |
+|toAddress   |String  |充值目标地址（转入地址）  |
+|addressSourceType   |String  |来源地址类型（链上；内部）  |
+|memo   |String  |对于部分memo或tag币种, 返回memo或tag字符串  |
+|orderType   |enum |业务交易类型：deposit-充值订单，withdraw-提币订单  |
+|orderStatus   |enum  |业务交易状态：-1-Pending review，0-In progress，1-Success，2-Failed  |
+|orderTimestamp   |String  |交易创建时间   （订单时间）日期格式  |
+|endTime   |Long |交易结束时间戳（毫秒）  |
+|amount   |String  |提币金额数值 （实际）  |
+|orderAmount   |String  |订单金额  |
+|feeCoin   |String  |手续费币种  |
+|orderFee   |String  |手续费金额  |
+|transactionHash   |String  |交易哈希  |
+|blockHeight   |String  |区块高度  |
+|blockHash   |String  |区块哈希  |
+|chainCoin   |String  |链币种  |
+|tokenAddress   |String  |子币种  |
+|timeStamp   |Long |链上时间戳  |
+|transactionStatus   |Integer  |链上交易状态:1-链上成功，-1-链上失败，2-链上回滚，10-区块确认中  |
+|transactionIndex   |String  |交易索引  |
+|fromAddress   |String  |来源地址  |
+
 
 #### 请求参数样例
 
