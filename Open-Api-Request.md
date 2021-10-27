@@ -418,7 +418,93 @@ body参数
 |--|--|--|--|--|
 |coinCode  |String  |32|Y  |币种简称 |
 
+#### 请求参数样例:
 
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "queryCoinByCode",
+    "id": 1,
+    "params": {
+        "coinCode":"BSC"
+    }
+}
+```
+
+#### 响应结果:
+
+|**属性**|**类型**|**含义解释**|
+|:----|:----|:----|
+|assetCode|String|资产简称|
+|fullLogoUrl|String|图标|
+|coinCode|String|币种简称（唯一）|
+|coinName|String|币种名称|
+|coinAlias|String|币种别名|
+|networkName|String|网络名称|
+|decimals|String|币种精度|
+|displayDecimals|String|展示精度|
+|canDeposit|bool|充值状态：true-开启，false-关闭|
+|canWithdraw|bool|提现状态：true-开启，false-关闭|
+|network|String|主网类型:OMNI/ERC20/TRC20/BEP20|
+|chainCoin|String|主网币|
+|feeCoin|String|手续费币种|
+|feeBusiness|String|业务手续费(具体数量)|
+|feeTransaction|String|交易矿工费|
+|withdrawMin|String|币种最小提币额|
+|depositMin|String|币种最小充值额|
+|withdrawMax|String|币种单笔最大提币额|
+|tokenAddress|String|币种可能有的合约地址 (主链币为null)|
+|isToken|bool|是子币|
+|isMemo|bool|判断是否有memo|
+|memoRegex|String|memo正则|
+|chainType|String|共享地址链类型|
+|confirmations|String|区块确认数|
+|amountUsable|String|币种可用余额|
+|amountFrozen|String|币种冻结余额|
+|amountAll|String|币种总余额|
+|addressRegex|String|地址正则|
+|label|String|标签|
+
+#### 响应结果样例:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "queryCoinByCode",
+    "result": {
+        "assetCode": "BNB",
+        "fullLogoUrl": "https://cdn.superwalletcustody.space/coin-icons/1.png",
+        "coinCode": "BSC",
+        "coinName": "BSC",
+        "coinAlias": "BSC",
+        "networkName": "Binance Smart Chain(BSC)",
+        "decimals": 18,
+        "displayDecimals": 5,
+        "network": "BSC",
+        "chainCoin": "BSC",
+        "feeCoin": "BSC",
+        "feeBusiness": "0.010000000000000000",
+        "withdrawMin": 0.020000000000000000,
+        "depositMin": 0.010000000000000000,
+        "withdrawMax": 100.000000000000000000,
+        "tokenAddress": "",
+        "isToken": false,
+        "isMemo": true,
+        "memoRegex": "12121222",
+        "chainType": "ETH",
+        "confirmations": 0.020000000000000000,
+        "addressRegex": "^0x[a-fA-F0-9]{40}$",
+        "label": "tag",
+        "amountUsable": "31.068000000000000000",
+        "amountFrozen": "21.068000000000000000",
+        "amountAll": "52.136000000000000000",
+        "canDeposit": false,
+        "canWithdraw": false
+    },
+    "id": 8234,
+    "error": null
+}
+```
 
 
 
