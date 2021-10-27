@@ -178,7 +178,106 @@ body参数
 }
 ```
 
+### 查询钱包下指定资产详情(queryAssetByCode)
+#### 请求参数
 
+|名称|类型|长度|是否必填|说明|
+|--|--|--|--|--|
+|jsonrpc  |String  |32|Y  |指定JSON-RPC协议版本的字符串，必须准确写为“2.0” |
+|method |String  |32|Y  |要调用方法名称的字符串， |
+|id |String  |32|Y  |已建立客户端的唯一标识id，值必须包含一个字符串、数值或NULL空值。如果不包含该成员则被认定为是一个通知。该值一般不为NULL，若为数值则不应该包含小数。 |
+|params |JSONObject  |32|N  |调用方法所需要的结构化参数值，该成员参数可以被省略。 |
 
+**params参数详情**
 
+|名称|类型|长度|是否必填|说明|
+|--|--|--|--|--|
+|assetCode   |String  |32|Y  |资产简称 |
+
+#### 请求参数样例
+```
+{
+    "jsonrpc": "2.0",
+    "method": "queryAssetByCode",
+    "id": 1,
+    "params": {
+          "assetCode":"BNB"
+    }
+}
+```
+
+#### 响应结果
+|属性|类型|描述|
+|--|--|--|
+|assetCode|String  |资产简称（唯一）  |
+|fullLogoUrl |String  |图标  |
+|assetName |String  |资产名称  |
+|canDeposit |bool |充值状态：true-开启，false-关闭  |
+|canWithdraw |bool |提现状态：true-开启，false-关闭  |
+|amountUsable |String  |资产可用余额  |
+|amountFrozen |String  |资产冻结余额  |
+|amountAll |String  |资产总余额  |
+|coinList |String  |集合参数  |
+
+**coinList参数说明**
+|属性|类型|描述|
+|--|--|--|
+|network |String  |主网类型:OMNI/ERC20/TRC20/BEP20  |
+|chainCoin |String  |主网币  |
+|displayDecimals |Integer  |显示精度  |
+|coinAlias |String   |币种别名  |
+|coinCode |String   |币种简称  |
+|amountUsable |String   |币种可用余额  |
+|amountFrozen |String   |币种冻结余额  |
+|amountAll |String   |币种冻结余额  |
+|canDeposit |bool   |充值状态：true-开启，false-关闭  |
+|canWithdraw |bool   |提现状态：true-开启，false-关闭  |
+
+#### 响应结果样例
+```
+{
+    "jsonrpc": "2.0",
+    "method": "queryAssetByCode",
+    "result": {
+        "assetCode": "BNB",
+        "fullLogoUrl": "https://cdn.superwalletcustody.space/coin-icons/1.png",
+        "assetName": "BNB",
+        "canDeposit": false,
+        "canWithdraw": false,
+        "amountUsable": "31.068000000000000000",
+        "amountFrozen": "21.068000000000000000",
+        "amountAll": "52.136000000000000000",
+        "coinList": [
+            {
+                "network": "BEP20",
+                "chainCoin": "BSC",
+                "displayDecimals": 4,
+                "coinAlias": "Binance Smart Chain(BSC)",
+                "coinCode": "BNB_BSC",
+                "amountUsable": null,
+                "amountFrozen": null,
+                "amountAll": null,
+                "canDeposit": false,
+                "canWithdraw": false
+            },
+            {
+                "network": "BSC",
+                "chainCoin": "BSC",
+                "displayDecimals": 5,
+                "coinAlias": "BSC",
+                "coinCode": "BSC",
+                "amountUsable": "31.068000000000000000",
+                "amountFrozen": "21.068000000000000000",
+                "amountAll": "52.136000000000000000",
+                "canDeposit": false,
+                "canWithdraw": false
+            }
+        ]
+    },
+    "id": 6003,
+    "error": null
+}
+```
+
+### 
 
