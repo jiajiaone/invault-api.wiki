@@ -302,8 +302,21 @@ body参数
 #### 响应结果
 |属性|类型|描述|
 |--|--|--|
-|assetCode|String  |资产简称（唯一）  |
-|assetCode|String  |资产简称（唯一）  |
+|assetCode |String  |资产简称（唯一）  |
+|fullLogoUrl |String  |图标  |
+|coinCode |String  |币种简称（唯一）  |
+|coinName |String  |币种名称  |
+|coinAlias |String  |币种别名  |
+|networkName |String  |网络名称  |
+|decimals |Long  |币种精度  |
+|displayDecimals |String  |展示精度  |
+|canDeposit |bool  |充值状态：true-开启，false-关闭  |
+|canWithdraw |bool  |提现状态：true-开启，false-关闭  |
+|coinName |String  |币种名称  |
+|coinName |String  |币种名称  |
+|coinName |String  |币种名称  |
+
+
 
 
 
