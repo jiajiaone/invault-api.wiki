@@ -56,8 +56,17 @@
 ### 请求参数
 |名称|类型|描述|
 |--|--|--|
-|  |  |  |
-|  |  |  |
+|externalOrderId  |String  |托管平台交易唯一ID  |
+|assetCode  |String  |资产简称  |
+|coinCode|String  |币种简称  |
+|createTime|Long  |创建时间  |
+|memo|String  |对于部分memo或tag币种, 返回memo或tag字符串  |
+|orderAmount|String  |订单金额数值 （链上精度）  |
+|orderNumber|String  |订单编号  |
+|orderStatus|enum |业务交易状态：-1-Pending review 0-In progress 1-Success 2-Failed  |
+|orderType|enum |业务交易类型：deposit-充值订单 withdraw-提币订单  |
+|spaceNo|String  |钱包编号  |
+|toAddress|String  |充值目标地址（转入地址）  |
 
 ### 请求参数样例
 ```
@@ -86,8 +95,10 @@
 ### 请求参数
 |名称|类型|描述|
 |--|--|--|
-|  |  |  |
-|  |  |  |
+|externalOrderId  |String  |托管平台交易唯一ID  |
+|transactionHash  |String  |交易哈希  |
+|transactionIndex  |String  |偏移  |
+|fromAddress  |String  |来源地址  |
 
 ### 请求参数样例
 ```
@@ -139,8 +150,12 @@
 #### 请求参数
 |名称|类型|描述|
 |--|--|--|
-|  |  |  |
-|  |  |  |
+|custodyOrderId  |String  |托管平台交易唯一ID  |
+|coinCode   |String  |币种简称  |
+|coinCode   |String  |币种简称  |
+|coinCode   |String  |币种简称  |
+|coinCode   |String  |币种简称  |
+|coinCode   |String  |币种简称  |
 
 #### 请求参数样例
 
@@ -371,13 +386,13 @@
 ~~~
 
 ### 请求返回结果
-网络通讯成功标识：200
+**网络通讯成功标识- 200**
 其余均为失败
 
-业务成功标识
+**业务成功标识**
 |名称|类型|描述|
 |--|--|--|
-|  |  |  |
+|result  |String  |返回成功  |
 
 ~~~
 {
@@ -385,9 +400,11 @@
 }
 ~~~
 
-业务失败标识
+**业务失败标识**
+|名称|类型|描述|
 |--|--|--|
-|  |  |  |
+|error |String  |返回失败  |
+|message |String  |失败原因  |
 
 ~~~
 {
