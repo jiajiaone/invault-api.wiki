@@ -58,7 +58,7 @@ keyStr为在应用平台中API管理中，将生成的公钥key绑定至对应�
 |error |JSONObject |调用方法失败后的提示信息  |
 
 **成功示例**：
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryAllAddress",
@@ -71,7 +71,7 @@ keyStr为在应用平台中API管理中，将生成的公钥key绑定至对应�
 ```
 
 **失败示例**：
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryAllAddress",
@@ -89,7 +89,8 @@ keyStr为在应用平台中API管理中，将生成的公钥key绑定至对应�
 ![](https://uploader.shimo.im/f/rRKwwiQajpcYTKte.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMjY5MTksImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzI2NjE5LCJ1c2VySWQiOjcwNjg4NDI1fQ.vhvi12LTr9hRu1vBJFb8DenzYmLQQoe97raENe3LUsA)
 
 body参数
-```
+
+```json
 {
     "id": 6191,
     "jsonrpc": "2.0",
@@ -115,7 +116,7 @@ body参数
 |params |JSONObject  |32|N  |调用方法所需要的结构化参数值，该成员参数可以被省略。 |
 
 #### 请求参数样例
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryAssets",
@@ -144,7 +145,7 @@ body参数
 |amountAll |String  |资产总余额  |
 
 #### 响应结果样例
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryAssets",
@@ -195,7 +196,7 @@ body参数
 |assetCode   |String  |32|Y  |资产简称 |
 
 #### 请求参数样例
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryAssetByCode",
@@ -234,7 +235,7 @@ body参数
 |canWithdraw |bool   |提现状态：true-开启，false-关闭  |
 
 #### 响应结果样例
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryAssetByCode",
@@ -289,7 +290,7 @@ body参数
 |params |JSONObject  |32|N  |调用方法所需要的结构化参数值，该成员参数可以被省略。 |
 
 #### 请求参数样例
-~~~
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryCoins",
@@ -297,7 +298,7 @@ body参数
     "params": {
     }
 }
-~~~
+```
 
 #### 响应结果
 |属性|类型|描述|
@@ -333,7 +334,7 @@ body参数
 |label |String  |标签  |
 
 #### 响应结果样例
-```
+```json
 {
     "jsonrpc": "2.0",
     "method": "queryCoins",
@@ -552,7 +553,7 @@ body参数
 }
 ```
 
-### 响应结果:
+#### 响应结果:
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -563,14 +564,14 @@ body参数
 |pageNum|int|页码|
 |pageSize|int|页数|
 
-### address 对象
+** address 对象**
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
 |memo|Stirng|memo 为空或者不存在是，忽略这个字段。|
 |address|Stirng|地址|
 
-### 响应结果样例:
+#### 响应结果样例:
 
 ```json
 {
@@ -624,7 +625,7 @@ body参数
 
 业务描述：获取地址信息检查地址，地址数据iv平台则返回，不属于则不返回；
 
-### **请求参数：**
+#### **请求参数：**
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
 |jsonrpc|String|32|Y|指定JSON-RPC协议版本的字符串，必须准确写为“2.0”|
@@ -639,6 +640,7 @@ body参数
 |coinCode |String|    |Y|币种简称|
 |addressList|JSONArray|    |Y|地址集合|
 
+**addressList参数详情:**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -683,11 +685,12 @@ body参数
 |coinCode |String|币种简称|
 |addressList|JsonArray|地址集合|
 
+**addressList参数详情:**
+
 |**名称**|**类型**|**长度**|**描述**|
 |:----|:----|:----|:----|
 |address|String|    |地址|
 |memo|String|    |memo|
-
 
 
 ```json
@@ -725,7 +728,7 @@ body参数
 
 描述：可用此接口验证某地址是否为一个合法地址，部分币需要验证Memo是否合法（如XRP,XLM）
 
-### **请求参数：**
+#### **请求参数：**
 
 |**名称**|**类型**|**长度**|**是否必需**|**描述**|
 |:----|:----|:----|:----|:----|
@@ -824,7 +827,7 @@ body参数
 |coinCode|String|币种简称（唯一）|
 |addressList|JsonArray|地址集合|
 
-### address 对象
+ **addressList 对象**
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
@@ -1415,7 +1418,7 @@ body参数
 
 #### 响应结果:
 
-##### 充值/提币:
+** 充值/提币:**
 
 |**属性**|**类型**|**含义解释**|
 |:----|:----|:----|
