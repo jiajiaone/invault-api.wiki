@@ -14,13 +14,15 @@
 
 **界面必要说明**
 
-**invault Key：**平台提供的公钥，用于验签
+**invault Key**：平台提供的公钥，用于验签
 
-**invault Ip：**平台请求回调地址时的ip地址，使用方可以依据ip设置自己IP安全名单
+**invault Ip**：平台请求回调地址时的ip地址，使用方可以依据ip设置自己IP安全名单
+
 
 点击添加按钮，即可按照流程添加对应的回调地址
 
-**回调类型：**根据业务不同，平台目前提供三种类型操作
+
+**回调类型**：根据业务不同，平台目前提供三种类型操作
 1.提币确认：为了安全，再次确认提币订单属于使用方系统
 
 2.Hash回填：通知使用方订单的hash值
@@ -30,7 +32,152 @@
 
 添加回调地址后，状态为未开启的状态，需要点击验证，进入页面对回调地址进行验证，校验通过后状态开启。
 
-**注意事项：**
+
+**注意事项**：
+
 1.验证回调地址会根据创建回调类型选择不同的传参，因此使用方接收时body默认传入JSON格式字符串。
+
 2.平台验证回调时候，需要接受到正确的返回参数，具体可以查看参数说明
 
+# 参数说明
+## 提币确认
+**描述**：当有提现请求时，将向您的回调地址请求确认，返回指定结果才继 续提现交易。
+
+如果没有收到明确返回，我们将重复给您推送，达到一定次数后，推送失败，
+
+该提现交易状态将处于“等待二次确认回调”状态，
+
+您可以在Invault服务WEB端的API管理>AP回调>API回调记录里找到该条记录点击重新推送或者联系Invault客服。
+
+为了您的安全起见，我们推荐您设置此回调 URL
+
+添加的回调 URL 应该是一台与存储 API Key 私钥隔离的服务器（防止其中一台服务器被攻破的单点风险），比如隔离的风控引擎服务等；
+
+### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+### 请求参数样例
+```
+{
+	"assetCode": "ETH",
+	"coinCode": "ETH",
+	"createTime": 1634626127000,
+	"externalOrderId": "LXT123",
+	"memo": "ee",
+	"orderAmount": 0.000400000000000000,
+	"orderNumber": "O1450353213868867584",
+	"orderStatus": -1,
+	"orderType": "withdraw",
+	"spaceNo": "SP1450305044011286528",
+	"toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767"
+}
+```
+
+## Hash回填
+**描述**：当提现交易广播到链上后会有一个Hash值回填。
+
+如果连续广播3次后广播失败了，但是被打包到链上，在订单成功后，
+
+同步链上数据订单哈希依旧需要回调通知hash回填。
+
+### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+### 请求参数样例
+{
+	"amount": 0.000300000000000000,
+	"approveStatus": 0,
+	"assetCode": "ETH",
+	"blockHash": "0x1da7ebb2e6fc1944ee2d1eca06828380ba69faf5a5da2d7bff8da8910626e158",
+	"blockHeight": 11258060,
+	"coinCode": "ETH",
+	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+	"createTime": 1634626127000,
+	"createUser": "1a470c5cc8dd405f95dd6b674c8d3660",
+	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+	"del": false,
+	"externalOrderId": "LXT123",
+	"feeCoin": "ETH",
+	"id": 232,
+	"memo": "ee",
+	"operMemo": "System automatic approval",
+	"operStatus": 2,
+	"operTime": 1634628246000,
+	"operUserNo": "Admin",
+	"orderAmount": 0.000400000000000000,
+	"orderFee": 0.000100000000000000,
+	"orderNumber": "O1450353213868867584",
+	"orderStatus": 1,
+	"orderTime": 1634626127097,
+	"orderType": "withdraw",
+	"spaceNo": "SP1450305044011286528",
+	"toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767",
+	"tradeType": "default_trade",
+	"transactionFee": 0.000235300000000000,
+	"transactionHash": "0x9d62e24e447a46ccd66e21780f3033d3b5e36eb490265aff04d870f2f43abff3",
+	"transactionIndex": 15,
+	"transactionStatus": 10,
+	"updateTime": 1634628261000
+}
+
+## 交易通知
+### 提币最终通知
+**描述**：对于提币交易成功的消息，IV系统推送采用至少成功一次的策略,
+
+推送提币订单包括链上订单和内部订单。当对接方收到IV系统 的通知之后, 
+
+需要根据里面具体的 Id 字段调用 IV交易查询接口, 才能够确认交易的正确性，不能仅依靠通知接口入账出账。
+
+#### 请求参数
+|名称|类型|描述|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+
+#### 请求参数样例
+{
+	"amount": 0.009900000000000000,
+	"approveStatus": 0,
+	"assetCode": "ETH",
+	"blockHash": "0x8aa7dab8959cf28a574b15c00412a4a931b06e070f15356a6d56cf5fc28f737d",
+	"blockHeight": 11258093,
+	"coinCode": "ETH",
+	"companyUuid": "6b26671f089b422db88b6da1e7ce3f69",
+	"createTime": 1634629466000,
+	"createUser": "c0ef7dea47724f1ebeb1a89820083ba1",
+	"customerUuid": "c0ef7dea47724f1ebeb1a89820083ba1",
+	"del": false,
+	"feeCoin": "ETH",
+	"fromAddress": "0xfb91a25e3bc90e1ec15e919c3e2a6a06aff2b1ed",
+	"id": 234,
+	"memo": "",
+	"operMemo": "System automatic approval",
+	"operStatus": 2,
+	"operTime": 1634629506000,
+	"operUserNo": "Admin",
+	"orderAmount": 0.010000000000000000,
+	"orderFee": 0.000100000000000000,
+	"orderNumber": "O1450367218171772928",
+	"orderStatus": 1,
+	"orderTime": 1634629465989,
+	"orderType": "withdraw",
+	"spaceNo": "SP1450353836207112192",
+	"toAddress": "0x868d16B704D30713B521C0dA9165AAC0910Ea420",
+	"tradeType": "default_trade",
+	"transactionFee": 0.000241280000000000,
+	"transactionHash": "0x9d62e24e447a46ccd66e21780f3033d3b5e36eb490265aff04d870f2f43abff3",
+	"transactionIndex": 16,
+	"transactionStatus": 1,
+	"updateTime": 1634629542000
+}
+
+### 提币回滚通知
+**描述**：当提币订单成功后出现回滚，IV系统会将订单的业务状态和链上状态推送给对接方，
+
+当回滚订单状态人工处理好后也重新推送给对接方。对接方收到回滚订单通知后需要进行处理
