@@ -32,12 +32,6 @@ public class GenerateDemo {
 }
 ```
 
-执行结果：
-
-随机生成的私钥为:MIIEvgIBADANBgkqhk......................
-
-随机生成的公钥为:MIIBIjANBgkqhkiG9w................
-
 # 签名算法-RSA
 
 利用生成的公私钥进行签名验证，
