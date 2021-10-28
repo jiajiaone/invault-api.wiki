@@ -766,8 +766,8 @@ body参数
 |:----|:----|:----|
 |coinCode |String|币种简称（唯一）|
 |address|String|仅返回合法性的地址|
-|memo |    |memo/tage|
-|status|    |1：验证通过；2：地址无效；3：memo/tag无效；4：必须填写memo/tag；5：当前地址未授权当前资产；6：当前地址未激活；|
+|memo |String    |memo/tage|
+|status|Integer    |1：验证通过；2：地址无效；3：memo/tag无效；4：必须填写memo/tag；5：当前地址未授权当前资产；6：当前地址未激活；|
 
 #### 响应结果样例
 
