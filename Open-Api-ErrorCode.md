@@ -3,8 +3,9 @@
 当invault发生错误的时候，会返回给客户端统一格式的数据
 
 ## 业务错误代码
-|02004|timeStamp参数缺少|
+|错误码|含义解释|
 |:----|:----|
+|02004|timeStamp参数缺少|
 |02005|keyStr参数缺少|
 |02006|keyStr参数绑定密钥不存在|
 |02007|Signature headers miss -- Api签名Header缺失|
