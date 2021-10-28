@@ -687,10 +687,10 @@ body参数
 
 **addressList参数详情:**
 
-|**名称**|**类型**|**长度**|**描述**|
-|:----|:----|:----|:----|
-|address|String|    |地址|
-|memo|String|    |memo|
+|**名称**|**类型**|**描述**|
+|:----|:----|:----|
+|address|String|地址|
+|memo|String|memo|
 
 #### 响应结果样例
 ```json
