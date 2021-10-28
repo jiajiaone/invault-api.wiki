@@ -55,12 +55,16 @@ sdk中加签示例:**详情可以看sdk中SignDemo类**
 
 
 # JSON-RPC 2.0 规范
-为了方便对接采用JSON-RPC 2.0规范，工具SDK中已提供封装方法和使用说明类：**RPCResult**
+为了保持对接过程中的数据规范，采用JSON-RPC 2.0规范，
+
+工具SDK中已提供封装方法和使用说明类：**RPCResult**
 
 规范详情可见，[文档说明手册](https://www.jsonrpc.org/specification)
 
-# 参数生成示例
+# 对接需要参数示例
+
 **详情可以看sdk中ApplyDemo类**
+
 ```
 public class ApplyDemo {
     /**
