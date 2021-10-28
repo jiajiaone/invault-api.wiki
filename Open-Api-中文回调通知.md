@@ -70,7 +70,7 @@
 |toAddress|String  |充值目标地址（转入地址）  |
 
 ### 请求参数样例
-```
+```json
 {
 	"assetCode": "ETH",
 	"coinCode": "ETH",
@@ -102,7 +102,7 @@
 |fromAddress  |String  |来源地址  |
 
 ### 请求参数样例
-```
+```json
 {
 	"amount": 0.000300000000000000,
 	"approveStatus": 0,
@@ -180,7 +180,7 @@
 
 #### 请求参数样例
 
-```
+```json
 {
 	"amount": 0.009900000000000000,
 	"approveStatus": 0,
@@ -253,7 +253,7 @@
 |fromAddress   |String  |来源地址  |
 
 #### 请求参数样例
-~~~
+```json
 {
 	"amount": 0.000300000000000000,
 	"approveStatus": 0,
@@ -291,7 +291,7 @@
 	"transactionStatus": -1/0/1/2,
 	"updateTime": 1634633173000
 }
-~~~
+```
 
 ### 充值最终通知
 描述：对于充值交易成功的消息，IV系统推送采用至少成功一次的策略,推送充值订单包括链上订单和内部订单。当对接方收到IV系统 的通知之后, 需要根据里面具体的 Id 字段调用 IV交易查询接口, 才能够确认交易的正确性，不能仅依靠通知接口入账出账。
@@ -326,7 +326,7 @@
 |fromAddress   |String  |来源地址  |
 
 #### 请求参数样例
-~~~
+```json
 {
 	"amount": 0.001000000000000000,
 	"approveStatus": 0,
@@ -359,7 +359,7 @@
 	"transferType": "transfer_out",
 	"updateTime": 1634636452000
 }
-~~~
+```
 
 ### 充值回滚通知
 描述：当充值订单成功后出现回滚，IV系统会将订单的业务状态和链上状态推送给对接方，
@@ -396,7 +396,7 @@
 |fromAddress   |String  |来源地址  |
 
 #### 请求参数样例
-~~~
+```json
 {
 	"amount": 1.000000000000000000,
 	"approveStatus": 0,
@@ -432,7 +432,7 @@
 	"transferType": "transfer_out",
 	"updateTime": 1632555476000
 }
-~~~
+```
 
 ### 充值未确认通知
 描述：对于交易进行中的消息，IV系统只会推送一次，不会依赖对接方返回结果重复推送。获取交易成功前的中间状态（确认数变化），您可以在 https://shimo.im/docs/qXDppDpqvTC9PYgX#anchor-Ad9P 获取区块高度接口请求。
@@ -467,7 +467,7 @@
 |fromAddress   |String  |来源地址  |
 
 #### 请求参数样例
-~~~
+```json
 {
 	"amount": 0.001000000000000000,
 	"approveStatus": 0,
@@ -496,7 +496,7 @@
 	"transactionStatus": 1,
 	"transactionType": "deposit"
 }
-~~~
+```
 
 ### 请求返回结果
 **网络通讯成功标识- 200**
@@ -507,11 +507,11 @@
 |--|--|--|
 |result  |String  |返回成功  |
 
-~~~
+```
 {
     "result": "success"
 }
-~~~
+```
 
 **业务失败标识**
 |名称|类型|描述|
@@ -519,17 +519,17 @@
 |error |String  |返回失败  |
 |message |String  |失败原因  |
 
-~~~
+```
 {
     "error":"fail",
     "message":"fail messag"
 }
-~~~
+```
 
 ### 使用示例
 目前平台仅支持POST方法访问
 
-~~~
+```
 @RestController
 @RequestMapping("open")
 public class OpenBackControlle {
@@ -544,7 +544,7 @@ public class OpenBackControlle {
         // 下面执行业务逻辑即可
     }
 }
-~~~
+```
 
 2.根据上方示例可得访问的路劲：https：//域名/open/test
 将其放入回调请求地址即可
