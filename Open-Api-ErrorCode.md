@@ -17,20 +17,20 @@ When an error occurs in invault, it will return the data in a unified format to 
 |02013|The method access ID is wrong|
 |02014|Repeat request|
 |02015|The keyStr parameter status does not support access|
-|02050|keyStr绑定的钱包不存在|
-|02051|资产信息不存在|
-|02052|币种信息不存在|
-|02053|地址信息不存在|
-|02054|coinCode参数缺少|
-|02055|assetCode参数缺少|
-|02056|时间戳长度不正确|
-|02057|参数格式不正确|
-|02058|系统开小差了,请联系系统管理员|
-|02059|用户绑定地址失败|
-|02060|发起提币申请失败|
+|02050|The wallet bound to keyStr does not exist|
+|02051|Asset information does not exist|
+|02052|Currency information does not exist|
+|02053|Address information does not exist|
+|02054|The coinCode parameter is missing|
+|02055|The assetCode parameter is missing|
+|02056|Timestamp length is incorrect|
+|02057|Incorrect parameter format|
+|02058|The system is out of order, please contact the system administrator|
+|02059|User failed to bind address|
+|02060|Failed to initiate a withdrawal application|
 
-## 网络错误代码
-|**HTTP错误代码**|**含义解释**|
+## Network error code
+|**HTTP error code**|**Meaning interpretation**|
 |:----|:----|
 |400|Bad Request|
 |401|Unauthorized|
