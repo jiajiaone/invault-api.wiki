@@ -1,13 +1,16 @@
 # Agreement rules
-|||
-|--|--|
-|Transmission method|To ensure transaction security, HTTPS transmission is used |
-|Submission method|Submit using POST method |
-|Data format|The submitted and returned data are in JSON format |
-|Character encoding|UTF-8 character encoding|
-|Signature Algorithm|RSA, see Signature Algorithm for details |
+
+
+|                     |                                                            |
+| --------------------- | ------------------------------------------------------------ |
+| Transmission method | To ensure transaction security, HTTPS transmission is used |
+| Submission method   | Submit using POST method                                   |
+| Data format         | The submitted and returned data are in JSON format         |
+| Character encoding  | UTF-8 character encoding                                   |
+| Signature Algorithm | RSA, see Signature Algorithm for details                   |
 
 # Interface Description
+
 The service description of the exchange API application,
 
 In order to ensure security, the request parameters will be signed and verified
@@ -25,38 +28,48 @@ test environment：{env}/open/api/v1
 Production Environment：{env}/open/api/v1
 
 ## Request method
+
 POST
 
 ## Request parameters
+
 **Header Params**
-|--|--|--|--|
-|timeStamp |String |Yes |Timestamp (milliseconds) |
-|keyStr |String |Yes |Key string (returned by platform binding) |
-|sign |String |Yes |Signature (see signature algorithm for details) |
+
+
+| Parameter name | Parameter type | Required or not | Description                                     |
+| ---------------- | ---------------- | ----------------- | ------------------------------------------------- |
+| timeStamp      | String         | Yes             | Timestamp (milliseconds)                        |
+| keyStr         | String         | Yes             | Key string (returned by platform binding)       |
+| sign           | String         | Yes             | Signature (see signature algorithm for details) |
 
 **Body Params**
-|Parameter name|Parameter type|Required or not|Description|
-|--|--|--|--|
-|jsonrpc |String |Y |A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0" |
-|method |String |Y |The string of the method name to be called, |
-|id |String |Y |The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params |JSONObject |N |The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+
+| Parameter name | Parameter type | Required or not | Description                                                                                                                                                                                                                                                                     |
+| ---------------- | ---------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc        | String         | Y               | A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0"                                                                                                                                                                             |
+| method         | String         | Y               | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id             | String         | Y               | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params         | JSONObject     | N               | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 ## keyStr details
+
 keyStr is when binding the generated public key key to the corresponding wallet account in the API management of the application platform
 
 The platform will generate the API Key ID for the keyStr of the interface request
 
 ## Return parameters
-|Name|Type|Description|
-|--|--|--|
-|jsonrpc |String |A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0 |
-|method |String |The string to call the method name |
-|id |String |The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|result |JSONObject |json returned after calling the method successfully |
-|error |JSONObject |Prompt message after the method fails to be called |
+
+| Name    | Type       | Description                                                                                                                                                                                                                                                                     |
+| --------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc | String     | A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0                                                                                                                                                                              |
+| method  | String     | The string to call the method name                                                                                                                                                                                                                                              |
+| id      | String     | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| result  | JSONObject | json returned after calling the method successfully                                                                                                                                                                                                                             |
+| error   | JSONObject | Prompt message after the method fails to be called                                                                                                                                                                                                                              |
 
 **Successful example**：
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -70,6 +83,7 @@ The platform will generate the API Key ID for the keyStr of the interface reques
 ```
 
 **Failure example**：
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -82,6 +96,7 @@ The platform will generate the API Key ID for the keyStr of the interface reques
     }
 }
 ```
+
 ## Request example
 
 **sample graph**:
@@ -101,20 +116,24 @@ body params
 sample graph:
 ![](https://uploader.shimo.im/f/J62o8XeLkwoiC603.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMjY5MTksImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzI2NjE5LCJ1c2VySWQiOjcwNjg4NDI1fQ.vhvi12LTr9hRu1vBJFb8DenzYmLQQoe97raENe3LUsA)
 
-
 # Interface details description
+
 ## Assets & Address
+
 ### Query the list of assets under the wallet (queryAssets)
+
 #### Request parameters
 
-|Name|Type|Length|Required|Description|
-|--|--|--|--|--|
-|jsonrpc |String |32|Y |A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0" |
-|method |String |32|Y |The string of the method name to be called, |
-|id |String |32|Y |The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params |JSONObject |32|N |The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+| Name    | Type       | Length | Required | Description                                                                                                                                                                                                                                                                     |
+| --------- | ------------ | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc | String     | 32     | Y        | A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0"                                                                                                                                                                             |
+| method  | String     | 32     | Y        | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id      | String     | 32     | Y        | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params  | JSONObject | 32     | N        | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 #### Sample request parameters
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -126,24 +145,29 @@ sample graph:
 ```
 
 #### Response results
-|Attribute|Type|Description|
-|--|--|--|
-|assetList |String |Parameter collection |
-|status |String |Status: 0: normal 1: frozen |
+
+
+| Attribute | Type   | Description                 |
+| ----------- | -------- | ----------------------------- |
+| assetList | String | Parameter collection        |
+| status    | String | Status: 0: normal 1: frozen |
 
 **assetList detailed description**:
-|Attribute|Type|Description|
-|--|--|--|
-|assetCode|String |Asset abbreviation (unique) |
-|fullLogoUrl |String |Icons |
-|assetName |String |asset name |
-|canDeposit |bool |Deposit status: true-open, false-close |
-|canWithdraw |bool | Withdrawal status: true-open, false-close |
-|amountUsable |String |Asset available balance |
-|amountFrozen |String |Asset frozen balance |
-|amountAll |String |Total balance of assets |
+
+
+| Attribute    | Type   | Description                               |
+| -------------- | -------- | ------------------------------------------- |
+| assetCode    | String | Asset abbreviation (unique)               |
+| fullLogoUrl  | String | Icons                                     |
+| assetName    | String | asset name                                |
+| canDeposit   | bool   | Deposit status: true-open, false-close    |
+| canWithdraw  | bool   | Withdrawal status: true-open, false-close |
+| amountUsable | String | Asset available balance                   |
+| amountFrozen | String | Asset frozen balance                      |
+| amountAll    | String | Total balance of assets                   |
 
 #### Sample response results
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -179,22 +203,26 @@ sample graph:
 ```
 
 ### Query the specified asset details under the wallet (queryAssetByCode)
+
 #### Request parameters
 
-|Name|Type|Length|Required|Description|
-|--|--|--|--|--|
-|jsonrpc |String |32|Y |A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0" |
-|method |String |32|Y |The string of the method name to be called, |
-|id |String |32|Y |The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params |JSONObject |32|N |The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+| Name    | Type       | Length | Required | Description                                                                                                                                                                                                                                                                     |
+| --------- | ------------ | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc | String     | 32     | Y        | A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0"                                                                                                                                                                             |
+| method  | String     | 32     | Y        | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id      | String     | 32     | Y        | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params  | JSONObject | 32     | N        | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 **params parameter details**
 
-|Name|Type|Length|Required|Description|
-|--|--|--|--|--|
-|assetCode |String |32|Y |Asset Abbreviation |
+
+| Name      | Type   | Length | Required | Description        |
+| ----------- | -------- | -------- | ---------- | -------------------- |
+| assetCode | String | 32     | Y        | Asset Abbreviation |
 
 #### Request parameter sample
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -205,34 +233,40 @@ sample graph:
     }
 }
 ```
+
 #### Response results
-|Attribute|Type|Description|
-|--|--|--|
-|assetCode|String |Asset abbreviation (unique) |
-|fullLogoUrl |String |Icons |
-|assetName |String |asset name |
-|canDeposit |bool |Deposit status: true-open, false-close |
-|canWithdraw |bool | Withdrawal status: true-open, false-close |
-|amountUsable |String |Asset available balance |
-|amountFrozen |String |Asset frozen balance |
-|amountAll |String |Total balance of assets |
-|coinList |String |Set parameters |
+
+
+| Attribute    | Type   | Description                               |
+| -------------- | -------- | ------------------------------------------- |
+| assetCode    | String | Asset abbreviation (unique)               |
+| fullLogoUrl  | String | Icons                                     |
+| assetName    | String | asset name                                |
+| canDeposit   | bool   | Deposit status: true-open, false-close    |
+| canWithdraw  | bool   | Withdrawal status: true-open, false-close |
+| amountUsable | String | Asset available balance                   |
+| amountFrozen | String | Asset frozen balance                      |
+| amountAll    | String | Total balance of assets                   |
+| coinList     | String | Set parameters                            |
 
 **coinList parameter description**
-|Attribute|Type|Description|
-|--|--|--|
-|network |String |Main network type:OMNI/ERC20/TRC20/BEP20 |
-|chainCoin |String |Mainnet Coin |
-|displayDecimals |Integer |Display accuracy |
-|coinAlias ​​|String |currency alias |
-|coinCode |String |Currency abbreviation |
-|amountUsable |String |currency available balance |
-|amountFrozen |String |Currency frozen balance |
-|amountAll |String |Currency frozen balance |
-|canDeposit |bool |Deposit status: true-open, false-close |
-|canWithdraw |bool | Withdrawal status: true-open, false-close |
+
+
+| Attribute       | Type    | Description                               |
+| ----------------- | --------- | ------------------------------------------- |
+| network         | String  | Main network type:OMNI/ERC20/TRC20/BEP20  |
+| chainCoin       | String  | Mainnet Coin                              |
+| displayDecimals | Integer | Display accuracy                          |
+| coinAlias       | String  | currency alias                            |
+| coinCode        | String  | Currency abbreviation                     |
+| amountUsable    | String  | currency available balance                |
+| amountFrozen    | String  | Currency frozen balance                   |
+| amountAll       | String  | Currency frozen balance                   |
+| canDeposit      | bool    | Deposit status: true-open, false-close    |
+| canWithdraw     | bool    | Withdrawal status: true-open, false-close |
 
 #### Sample response results
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -279,15 +313,19 @@ sample graph:
 ```
 
 ### Query the list of currencies in the wallet (queryCoins)
+
 #### Request parameters
-|Name|Type|Length|Required|Description|
-|--|--|--|--|--|
-|jsonrpc |String |32|Y |A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0" |
-|method |String |32|Y |The string of the method name to be called, |
-|id |String |32|Y |The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params |JSONObject |32|N |The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+
+| Name    | Type       | Length | Required | Description                                                                                                                                                                                                                                                                     |
+| --------- | ------------ | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc | String     | 32     | Y        | A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0"                                                                                                                                                                             |
+| method  | String     | 32     | Y        | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id      | String     | 32     | Y        | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params  | JSONObject | 32     | N        | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 #### Request parameter sample
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -299,39 +337,42 @@ sample graph:
 ```
 
 #### Response results
-|Attribute|Type|Description|
-|--|--|--|
-|assetCode |String |Asset abbreviation (unique) |
-|fullLogoUrl |String |Icons |
-|coinCode |String |Currency abbreviation (unique) |
-|coinName |String |coin name |
-|coinAlias ​​|String |currency alias |
-|networkName |String |Network Name |
-|decimals |Long |Currency precision |
-|displayDecimals |String |Display accuracy |
-|canDeposit |bool |Deposit status: true-open, false-close |
-|canWithdraw |bool | Withdrawal status: true-open, false-close |
-|network |String |Main network type:OMNI/ERC20/TRC20/BEP20 |
-|chainCoin |String |Mainnet Coin |
-|feeCoin |String |FeeCoin |
-|feeBusiness |String |Business handling fee (specific quantity) |
-|feeTransaction |String |Trading miner fee |
-|withdrawMin |String |Minimum withdrawal amount of currency |
-|depositMin |String |Minimum deposit amount of currency |
-|withdrawMax |String |Currency single maximum withdrawal amount |
-|tokenAddress |String |The possible contract address of the currency (the main chain currency is null) |
-|isToken |bool |Is a child currency |
-|isMemo |bool |Determine whether there is memo |
-|memoRegex |String |memoRegex |
-|chainType |String |Shared address chain type: (ERC20, BEP20) = ETH|
-|confirmations |Long |Block confirmations |
-|amountUsable |String |currency available balance |
-|amountFrozen |String |Currency frozen balance |
-|amountAll |String |Total currency balance |
-|addressRegex |String |Address Regex |
-|label |String |label |
+
+
+| Attribute       | Type   | Description                                                                     |
+| ----------------- | -------- | --------------------------------------------------------------------------------- |
+| assetCode       | String | Asset abbreviation (unique)                                                     |
+| fullLogoUrl     | String | Icons                                                                           |
+| coinCode        | String | Currency abbreviation (unique)                                                  |
+| coinName        | String | coin name                                                                       |
+| coinAlias       | String | currency alias                                                                  |
+| networkName     | String | Network Name                                                                    |
+| decimals        | Long   | Currency precision                                                              |
+| displayDecimals | String | Display accuracy                                                                |
+| canDeposit      | bool   | Deposit status: true-open, false-close                                          |
+| canWithdraw     | bool   | Withdrawal status: true-open, false-close                                       |
+| network         | String | Main network type:OMNI/ERC20/TRC20/BEP20                                        |
+| chainCoin       | String | Mainnet Coin                                                                    |
+| feeCoin         | String | FeeCoin                                                                         |
+| feeBusiness     | String | Business handling fee (specific quantity)                                       |
+| feeTransaction  | String | Trading miner fee                                                               |
+| withdrawMin     | String | Minimum withdrawal amount of currency                                           |
+| depositMin      | String | Minimum deposit amount of currency                                              |
+| withdrawMax     | String | Currency single maximum withdrawal amount                                       |
+| tokenAddress    | String | The possible contract address of the currency (the main chain currency is null) |
+| isToken         | bool   | Is a child currency                                                             |
+| isMemo          | bool   | Determine whether there is memo                                                 |
+| memoRegex       | String | memoRegex                                                                       |
+| chainType       | String | Shared address chain type: (ERC20, BEP20) = ETH                                 |
+| confirmations   | Long   | Block confirmations                                                             |
+| amountUsable    | String | currency available balance                                                      |
+| amountFrozen    | String | Currency frozen balance                                                         |
+| amountAll       | String | Total currency balance                                                          |
+| addressRegex    | String | Address Regex                                                                   |
+| label           | String | label                                                                           |
 
 #### Sample response results
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -404,18 +445,23 @@ sample graph:
 ```
 
 ### Query the details of the specified currency under the wallet (queryCoinByCode)
+
 #### Request parameters
-|Name|Type|Length|Required|Description|
-|--|--|--|--|--|
-|jsonrpc |String |32|Y |A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0" |
-|method |String |32|Y |The string of the method name to be called, |
-|id |String |32|Y |The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params |JSONObject |32|N |The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+
+| Name    | Type       | Length | Required | Description                                                                                                                                                                                                                                                                     |
+| --------- | ------------ | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc | String     | 32     | Y        | A string specifying the version of the JSON-RPC protocol, which must be accurately written as "2.0"                                                                                                                                                                             |
+| method  | String     | 32     | Y        | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id      | String     | 32     | Y        | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params  | JSONObject | 32     | N        | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 **params parameter details**
-|Name|Type|Length|Required|Description|
-|--|--|--|--|--|
-|coinCode |String |32|Y |Coin abbreviation |
+
+
+| Name     | Type   | Length | Required | Description       |
+| ---------- | -------- | -------- | ---------- | ------------------- |
+| coinCode | String | 32     | Y        | Coin abbreviation |
 
 #### Request parameter example:
 
@@ -429,39 +475,41 @@ sample graph:
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|assetCode|String|Asset Abbreviation|
-|fullLogoUrl|String|Icon|
-|coinCode|String|Currency abbreviation (unique)|
-|coinName|String|coin name|
-|coinAlias|String|currency alias|
-|networkName|String|Network Name|
-|decimals|String|Currency Precision|
-|displayDecimals|String|Display Accuracy|
-|canDeposit|bool|Deposit status: true-open, false-close|
-|canWithdraw|bool|Withdrawal status: true-open, false-close|
-|network|String|Main network type: OMNI/ERC20/TRC20/BEP20|
-|chainCoin|String|Mainnet Coin|
-|feeCoin|String|FeeCoin|
-|feeBusiness|String|Business handling fee (specific quantity)|
-|feeTransaction|String|Trading miner fee|
-|withdrawMin|String|Currency minimum withdrawal amount|
-|depositMin|String|Currency minimum deposit amount|
-|withdrawMax|String|currency single maximum withdrawal amount|
-|tokenAddress|String|The possible contract address of the currency (the main chain currency is null)|
-|isToken|bool|is a child currency|
-|isMemo|bool|Judging whether there is memo|
-|memoRegex|String|memoRegex|
-|chainType|String|Shared address chain type|
-|confirmations|String|Block confirmations|
-|amountUsable|String|currency available balance|
-|amountFrozen|String|currency frozen balance|
-|amountAll|String|currency total balance|
-|addressRegex|String|Address Regex|
-|label|String|label|
+
+| **Attribute**   | **Type** | **Meaning Explanation**                                                         |
+| :---------------- | :--------- | :-------------------------------------------------------------------------------- |
+| assetCode       | String   | Asset Abbreviation                                                              |
+| fullLogoUrl     | String   | Icon                                                                            |
+| coinCode        | String   | Currency abbreviation (unique)                                                  |
+| coinName        | String   | coin name                                                                       |
+| coinAlias       | String   | currency alias                                                                  |
+| networkName     | String   | Network Name                                                                    |
+| decimals        | String   | Currency Precision                                                              |
+| displayDecimals | String   | Display Accuracy                                                                |
+| canDeposit      | bool     | Deposit status: true-open, false-close                                          |
+| canWithdraw     | bool     | Withdrawal status: true-open, false-close                                       |
+| network         | String   | Main network type: OMNI/ERC20/TRC20/BEP20                                       |
+| chainCoin       | String   | Mainnet Coin                                                                    |
+| feeCoin         | String   | FeeCoin                                                                         |
+| feeBusiness     | String   | Business handling fee (specific quantity)                                       |
+| feeTransaction  | String   | Trading miner fee                                                               |
+| withdrawMin     | String   | Currency minimum withdrawal amount                                              |
+| depositMin      | String   | Currency minimum deposit amount                                                 |
+| withdrawMax     | String   | currency single maximum withdrawal amount                                       |
+| tokenAddress    | String   | The possible contract address of the currency (the main chain currency is null) |
+| isToken         | bool     | is a child currency                                                             |
+| isMemo          | bool     | Judging whether there is memo                                                   |
+| memoRegex       | String   | memoRegex                                                                       |
+| chainType       | String   | Shared address chain type                                                       |
+| confirmations   | String   | Block confirmations                                                             |
+| amountUsable    | String   | currency available balance                                                      |
+| amountFrozen    | String   | currency frozen balance                                                         |
+| amountAll       | String   | currency total balance                                                          |
+| addressRegex    | String   | Address Regex                                                                   |
+| label           | String   | label                                                                           |
 
 #### Sample response results:
 
@@ -510,22 +558,25 @@ Business description: According to the currency, query the recharge address, sor
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|jsonrpc|String|32|Y|Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"|
-|method|String|32|Y|The string of the method name to be called,|
-|id|String|10|Y|The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params|JSONObject| |N|The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+| **Name** | **Type**   | **Length** | **Required** | **Description**                                                                                                                                                                                                                                                                 |
+| :--------- | :----------- | :----------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc  | String     | 32         | Y            | Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"                                                                                                                                                                                |
+| method   | String     | 32         | Y            | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id       | String     | 10         | Y            | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params   | JSONObject |            | N            | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 **params parameter details:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode |String|32|Y|coin token currency abbreviation|
-|pageNum|int|4|N|page number, default 1|
-|pageSize|int|4|N|Number of rows per page;<br>Maximum/default 1000|
+
+| **Name** | **Type** | **Length** | **Required** | **Description**                                  |
+| :--------- | :--------- | :----------- | :------------- | :------------------------------------------------- |
+| coinCode | String   | 32         | Y            | coin token currency abbreviation                 |
+| pageNum  | int      | 4          | N            | page number, default 1                           |
+| pageSize | int      | 4          | N            | Number of rows per page;<br>Maximum/default 1000 |
 
 #### Request parameter example:
+
 ```json
 {
     "id":4763,
@@ -549,23 +600,26 @@ Business description: According to the currency, query the recharge address, sor
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|coinCode<br>|String|Currency abbreviation (unique)|
-|addressList|JsonArray|Address List|
-|size|int|Total number of addresses|
-|total|int|Total Pages|
-|pageNum|int|page number|
-|pageSize|int|Number of pages|
+
+| **Attribute** | **Type**  | **Meaning Explanation**        |
+| :-------------- | :---------- | :------------------------------- |
+| coinCode<br>  | String    | Currency abbreviation (unique) |
+| addressList   | JsonArray | Address List                   |
+| size          | int       | Total number of addresses      |
+| total         | int       | Total Pages                    |
+| pageNum       | int       | page number                    |
+| pageSize      | int       | Number of pages                |
 
 ** address object **
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-If |memo|Stirng|memo is empty or does not exist, ignore this field. |
-|address|Stirng|Address|
+
+| **Attribute** | **Type** | **Meaning Explanation** |
+| :-------------- | :--------- | :------------------------ |
+| If            | memo     | Stirng                  |
+| address       | Stirng   | Address                 |
 
 #### Response result sample:
 
@@ -622,27 +676,30 @@ If |memo|Stirng|memo is empty or does not exist, ignore this field. |
 Business description: Obtain address information and check the address, and the address data iv platform will return, if it does not belong to it, it will not return;
 
 #### **Request parameters:**
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|jsonrpc|String|32|Y|Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"|
-|method|String|32|Y|The string of the method name to be called,|
-|id|String|10|Y|The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params|JSONObject| |N|The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+
+| **Name** | **Type**   | **Length** | **Required** | **Description**                                                                                                                                                                                                                                                                 |
+| :--------- | :----------- | :----------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc  | String     | 32         | Y            | Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"                                                                                                                                                                                |
+| method   | String     | 32         | Y            | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id       | String     | 10         | Y            | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params   | JSONObject |            | N            | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 **params parameter details:**
 
-|**Name**|**Type**|**Required**|**Description**|
-|:----|:----|:----|:----|
-|coinCode |String|Y|Currency Abbreviation|
-|addressList|JSONArray|Y|Address Collection|
+
+| **Name**    | **Type**  | **Required** | **Description**       |
+| :------------ | :---------- | :------------- | :---------------------- |
+| coinCode    | String    | Y            | Currency Abbreviation |
+| addressList | JSONArray | Y            | Address Collection    |
 
 **addressList parameter details:**
 
-|**Name**|**Type**|**Required**|**Description**|
-|:----|:----|:----|:----|
-|address|String|Y|Address|
-|memo|String|N |memo|
 
+| **Name** | **Type** | **Required** | **Description** |
+| :--------- | :--------- | :------------- | :---------------- |
+| address  | String   | Y            | Address         |
+| memo     | String   | N            | memo            |
 
 #### Request parameter example:
 
@@ -676,19 +733,22 @@ Business description: Obtain address information and check the address, and the 
 
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|coinCode |String|Currency Abbreviation|
-|addressList|JsonArray|Address Collection|
+
+| **Attribute** | **Type**  | **Meaning Explanation** |
+| :-------------- | :---------- | :------------------------ |
+| coinCode      | String    | Currency Abbreviation   |
+| addressList   | JsonArray | Address Collection      |
 
 **addressList parameter details:**
 
-|**Name**|**Type**|**Description**|
-|:----|:----|:----|
-|address|String|Address|
-|memo|String|memo|
+
+| **Name** | **Type** | **Description** |
+| :--------- | :--------- | :---------------- |
+| address  | String   | Address         |
+| memo     | String   | memo            |
 
 #### Response result sample
+
 ```json
 {
     "jsonrpc": "2.0",
@@ -726,20 +786,22 @@ Description: This interface can be used to verify whether an address is a legal 
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|jsonrpc|String|32|Y|Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"|
-|method|String|32|Y|The string of the method name to be called,|
-|id|String|10|Y|The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params|JSONObject| |N|The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+| **Name** | **Type**   | **Length** | **Required** | **Description**                                                                                                                                                                                                                                                                 |
+| :--------- | :----------- | :----------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc  | String     | 32         | Y            | Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"                                                                                                                                                                                |
+| method   | String     | 32         | Y            | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id       | String     | 10         | Y            | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params   | JSONObject |            | N            | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 **params parameter details:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode |String|32|Y|Currency Abbreviation|
-|address|String|128|Y|Address|
-|memo|String|256|N|memo|
+
+| **Name** | **Type** | **Length** | **Required** | **Description**       |
+| :--------- | :--------- | :----------- | :------------- | :---------------------- |
+| coinCode | String   | 32         | Y            | Currency Abbreviation |
+| address  | String   | 128        | Y            | Address               |
+| memo     | String   | 256        | N            | memo                  |
 
 #### Request parameter example:
 
@@ -758,12 +820,13 @@ Description: This interface can be used to verify whether an address is a legal 
 
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|coinCode |String|Currency abbreviation (unique)|
-|address|String|Only return valid addresses|
-|memo |String |memo/tage|
-|status|Integer |1: verification passed; 2: invalid address; 3: memo/tag invalid; 4: memo/tag must be filled in; 5: current address is not authorized for current assets; 6: current address is not activated; |
+
+| **Attribute** | **Type** | **Meaning Explanation**                                                                                                                                                                       |
+| :-------------- | :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| coinCode      | String   | Currency abbreviation (unique)                                                                                                                                                                |
+| address       | String   | Only return valid addresses                                                                                                                                                                   |
+| memo          | String   | memo/tage                                                                                                                                                                                     |
+| status        | Integer  | 1: verification passed; 2: invalid address; 3: memo/tag invalid; 4: memo/tag must be filled in; 5: current address is not authorized for current assets; 6: current address is not activated; |
 
 #### Response result sample
 
@@ -790,19 +853,21 @@ For memo currency, a new memo is returned every time
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|jsonrpc|String|32|Y|Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"|
-|method|String|32|Y|The string of the method name to be called,|
-|id|String|10|Y|The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
-|params|JSONObject| |N|The value of the structured parameter required to call the method. This member parameter can be omitted. |
+
+| **Name** | **Type**   | **Length** | **Required** | **Description**                                                                                                                                                                                                                                                                 |
+| :--------- | :----------- | :----------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jsonrpc  | String     | 32         | Y            | Specifies the string of the JSON-RPC protocol version, which must be accurately written as "2.0"                                                                                                                                                                                |
+| method   | String     | 32         | Y            | The string of the method name to be called,                                                                                                                                                                                                                                     |
+| id       | String     | 10         | Y            | The unique identification id of the established client. The value must contain a string, a numeric value, or a NULL value. If the member is not included, it is considered a notice. The value is generally not NULL, if it is a numeric value, it should not contain decimals. |
+| params   | JSONObject |            | N            | The value of the structured parameter required to call the method. This member parameter can be omitted.                                                                                                                                                                        |
 
 **params parameter details:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode |String|32|Y|Currency Abbreviation|
-|limit|long|13|N|Get the number of addresses;<br>The default is 1<br>The maximum is 100|
+
+| **Name** | **Type** | **Length** | **Required** | **Description**                                                        |
+| :--------- | :--------- | :----------- | :------------- | :----------------------------------------------------------------------- |
+| coinCode | String   | 32         | Y            | Currency Abbreviation                                                  |
+| limit    | long     | 13         | N            | Get the number of addresses;<br>The default is 1<br>The maximum is 100 |
 
 #### Request parameter example:
 
@@ -817,21 +882,25 @@ For memo currency, a new memo is returned every time
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|coinCode|String|Currency abbreviation (unique)|
-|addressList|JsonArray|Address Collection|
+
+| **Attribute** | **Type**  | **Meaning Explanation**        |
+| :-------------- | :---------- | :------------------------------- |
+| coinCode      | String    | Currency abbreviation (unique) |
+| addressList   | JsonArray | Address Collection             |
 
 **addressList object**
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|address|String|Address|
-If |memo|String|memo is empty or does not exist, ignore this field. |
+
+| **Attribute** | **Type** | **Meaning Explanation** |
+| :-------------- | :--------- | :------------------------ |
+| address       | String   | Address                 |
+| If            | memo     | String                  |
 
 #### Response result sample
+
 ```json
 {
     "jsonrpc":"2.0",
@@ -853,7 +922,6 @@ If |memo|String|memo is empty or does not exist, ignore this field. |
 
 ```
 
-
 Example: return results for memo currency;
 
 Business description: 1. XRP, XLM main address is shared by all users,
@@ -861,7 +929,6 @@ Business description: 1. XRP, XLM main address is shared by all users,
 (For a single user XRP, XLM shares a memo);
 
 2. Obtain the address and memo through the API to return a new memo, the custodian needs to be bound to the account, and the user needs to note that a single account needs to reuse a memo;
-
 3. Get the address and memo through the page to return the memo of the account;
 
 ```json
@@ -893,15 +960,16 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|requestOrderId|String|64|Y|Unique transaction ID (external order number)|
-|coinCode |String|32|Y|Currency abbreviation (unique)|
-|tokenAddress|String|64|N|Contract address, if it is not a sub-asset, fill in the current currency|
-|address|String|128|Y|Withdrawal address|
-|memo|String|256|N|Some currencies such as XRP, EOS<br> allow filling of secondary address tags|
-|amount|String|64|Y|specific quantity|
-|timestamp|Long| |Y|Order Timestamp|
+
+| **Name**       | **Type** | **Length** | **Required** | **Description**                                                              |
+| :--------------- | :--------- | :----------- | :------------- | :----------------------------------------------------------------------------- |
+| requestOrderId | String   | 64         | Y            | Unique transaction ID (external order number)                                |
+| coinCode       | String   | 32         | Y            | Currency abbreviation (unique)                                               |
+| tokenAddress   | String   | 64         | N            | Contract address, if it is not a sub-asset, fill in the current currency     |
+| address        | String   | 128        | Y            | Withdrawal address                                                           |
+| memo           | String   | 256        | N            | Some currencies such as XRP, EOS<br> allow filling of secondary address tags |
+| amount         | String   | 64         | Y            | specific quantity                                                            |
+| timestamp      | Long     |            | Y            | Order Timestamp                                                              |
 
 ```json
 {
@@ -919,18 +987,20 @@ Business description: 1. XRP, XLM main address is shared by all users,
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|success|boolean|The application status is true success; false failure; |
-|message|String|message, return "" for successful application; "reason for failure" for failed application|
-|requestOrderId|String|Unique transaction ID (external order number)|
-|coinCode |String|Currency abbreviation (unique)|
-|address|String|Withdrawal address|
-|memo|String|Some currencies such as XRP, EOS<br> allow filling of secondary address tags|
-|amount|String|specific amount|
-|timestamp|Long|Order Timestamp|
+
+| **Attribute**  | **Type** | **Meaning Explanation**                                                                    |
+| :--------------- | :--------- | :------------------------------------------------------------------------------------------- |
+| success        | boolean  | The application status is true success; false failure;                                     |
+| message        | String   | message, return "" for successful application; "reason for failure" for failed application |
+| requestOrderId | String   | Unique transaction ID (external order number)                                              |
+| coinCode       | String   | Currency abbreviation (unique)                                                             |
+| address        | String   | Withdrawal address                                                                         |
+| memo           | String   | Some currencies such as XRP, EOS<br> allow filling of secondary address tags               |
+| amount         | String   | specific amount                                                                            |
+| timestamp      | Long     | Order Timestamp                                                                            |
 
 ```json
 {
@@ -950,13 +1020,15 @@ Business description: 1. XRP, XLM main address is shared by all users,
     "error": null
 }
 ```
+
 ### Obtain the withdrawal transaction details according to the requested order number (queryByReqOrderId)
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|requestOrderId |String|64|Y|External Primary Key|
+
+| **Name**       | **Type** | **Length** | **Required** | **Description**      |
+| :--------------- | :--------- | :----------- | :------------- | :--------------------- |
+| requestOrderId | String   | 64         | Y            | External Primary Key |
 
 ```json
 {
@@ -971,31 +1043,32 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### 响应结果:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custodyOrderId|String|Custody platform transaction unique ID|
-|requestOrderId |String|Unique transaction ID (external)|
-|orderType|enum|Business order type|
-|orderStatus|enum|Order status: default, success, failure|
-|description|String|Order description|
-|orderTimeStamp|String|Order Time|
-|coinCode|String|Currency Abbreviation|
-|assetCode|String|Asset Abbreviation|
-|fromAddress|String|Outgoing Address|
-|toAddress|String|Transfer-in address (withdrawal address)|
-|amount|String|Withdrawal amount|
-|memo|String|Transaction memo (also called tag in some currencies)|
-|transactionFee|String|On-chain handling fee|
-|feeCoin|String|FeeCoin|
-|orderFee|String|Business handling fee|
-|transactionHash|String|transaction hash|
-|transactionStatus|int|Chain transaction status|
-|transactionType|String|Chain transaction type|
-|blockHeight|Long|Block height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|tokenAddress|String|Sub-currency|
-|transactionIndex|String|Transaction Index|
+
+| **Attribute**     | **Type** | **Meaning Explanation**                               |
+| :------------------ | :--------- | :------------------------------------------------------ |
+| custodyOrderId    | String   | Custody platform transaction unique ID                |
+| requestOrderId    | String   | Unique transaction ID (external)                      |
+| orderType         | enum     | Business order type                                   |
+| orderStatus       | enum     | Order status: default, success, failure               |
+| description       | String   | Order description                                     |
+| orderTimeStamp    | String   | Order Time                                            |
+| coinCode          | String   | Currency Abbreviation                                 |
+| assetCode         | String   | Asset Abbreviation                                    |
+| fromAddress       | String   | Outgoing Address                                      |
+| toAddress         | String   | Transfer-in address (withdrawal address)              |
+| amount            | String   | Withdrawal amount                                     |
+| memo              | String   | Transaction memo (also called tag in some currencies) |
+| transactionFee    | String   | On-chain handling fee                                 |
+| feeCoin           | String   | FeeCoin                                               |
+| orderFee          | String   | Business handling fee                                 |
+| transactionHash   | String   | transaction hash                                      |
+| transactionStatus | int      | Chain transaction status                              |
+| transactionType   | String   | Chain transaction type                                |
+| blockHeight       | Long     | Block height                                          |
+| blockHash         | String   | Block Hash                                            |
+| chainCoin         | String   | Chain currency                                        |
+| tokenAddress      | String   | Sub-currency                                          |
+| transactionIndex  | String   | Transaction Index                                     |
 
 ```json
 {
@@ -1036,13 +1109,15 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode|String|32|N|Currency abbreviation, all currencies will be returned if not passed|
-|orderType|enum(deposit / withdraw;)|32|Y<br>|order transaction type|
-|address|String |128|N |recharge (withdraw) address, all address records will be returned if it is not passed (address filtering)|
-|beginTime|Long|13|N|Start timestamp (milliseconds), if it is passed in, the transaction whose transaction confirmation time is less than or equal to this will not be returned|
-|endTime|Long|13|N|End timestamp (milliseconds), if passed in, the transaction whose transaction confirmation time is greater than or equal to this will not be returned|
+
+| **Name**  | **Type**                  | **Length** | **Required** | **Description**                                                                                                                                            |
+| :---------- | :-------------------------- | :----------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| coinCode  | String                    | 32         | N            | Currency abbreviation, all currencies will be returned if not passed                                                                                       |
+| orderType | enum(deposit / withdraw;) | 32         | Y<br>        | order transaction type                                                                                                                                     |
+| address   | String                    | 128        | N            | recharge (withdraw) address, all address records will be returned if it is not passed (address filtering)                                                  |
+| beginTime | Long                      | 13         | N            | Start timestamp (milliseconds), if it is passed in, the transaction whose transaction confirmation time is less than or equal to this will not be returned |
+| endTime   | Long                      | 13         | N            | End timestamp (milliseconds), if passed in, the transaction whose transaction confirmation time is greater than or equal to this will not be returned      |
+
 ```json
 {
     "id":2041,
@@ -1060,31 +1135,32 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### Deposit/Withdrawal
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custodyOrderId|String|Custody platform transaction unique ID|
-|coinCode |String|Currency Abbreviation|
-|coinName|String|coin name|
-|assetCode |String|Asset Abbreviation|
-|toAddress|String|Recharge destination address (transfer-in address)|
-|addressSourceType|String|Source address type (on-chain; internal)|
-|memo|String|For some memo or tag currencies, return memo or tag string|
-|orderType|enum (deposit / withdraw)|Business transaction type: <br>deposit-recharge order<br>withdraw-withdraw order|
-|orderStatus|enum(-1,0,1,2)|Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
-|orderTimestamp|String|Transaction creation time (order time) date format date format|
-|endTime|Long|Transaction end timestamp (milliseconds)|
-|amount|String|Recharge amount value (on-chain precision)|
-|orderAmount|String|Order Amount (Only Withdrawal Orders)|
-|feeCoin|String|Handling fee currency (only withdrawal order)|
-|orderFee|String|Handling fee amount (only withdrawal order)|
-|transactionHash|String|transaction hash|
-|blockHeight|String|Block Height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|tokenAddress|String|Sub-currency|
-|timeStamp|Long|Chain Timestamp|
-|transactionStatus|int|Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation|
-|transactionIndex|String|Transaction Index|
+
+| **Attribute**     | **Type**                  | **Meaning Explanation**                                                                                                         |
+| :------------------ | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| custodyOrderId    | String                    | Custody platform transaction unique ID                                                                                          |
+| coinCode          | String                    | Currency Abbreviation                                                                                                           |
+| coinName          | String                    | coin name                                                                                                                       |
+| assetCode         | String                    | Asset Abbreviation                                                                                                              |
+| toAddress         | String                    | Recharge destination address (transfer-in address)                                                                              |
+| addressSourceType | String                    | Source address type (on-chain; internal)                                                                                        |
+| memo              | String                    | For some memo or tag currencies, return memo or tag string                                                                      |
+| orderType         | enum (deposit / withdraw) | Business transaction type:<br>deposit-recharge order<br>withdraw-withdraw order                                                 |
+| orderStatus       | enum(-1,0,1,2)            | Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed                                     |
+| orderTimestamp    | String                    | Transaction creation time (order time) date format date format                                                                  |
+| endTime           | Long                      | Transaction end timestamp (milliseconds)                                                                                        |
+| amount            | String                    | Recharge amount value (on-chain precision)                                                                                      |
+| orderAmount       | String                    | Order Amount (Only Withdrawal Orders)                                                                                           |
+| feeCoin           | String                    | Handling fee currency (only withdrawal order)                                                                                   |
+| orderFee          | String                    | Handling fee amount (only withdrawal order)                                                                                     |
+| transactionHash   | String                    | transaction hash                                                                                                                |
+| blockHeight       | String                    | Block Height                                                                                                                    |
+| blockHash         | String                    | Block Hash                                                                                                                      |
+| chainCoin         | String                    | Chain currency                                                                                                                  |
+| tokenAddress      | String                    | Sub-currency                                                                                                                    |
+| timeStamp         | Long                      | Chain Timestamp                                                                                                                 |
+| transactionStatus | int                       | Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation |
+| transactionIndex  | String                    | Transaction Index                                                                                                               |
 
 ```json
 {
@@ -1141,18 +1217,17 @@ Business description: 1. XRP, XLM main address is shared by all users,
 }
 ```
 
-
-
 ---
 
 ### Get confirmed transaction details based on the order number (transactionById)
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|orderType |String|16|Y|Order Type|
-|custody_order_id|String |64|Y|iv order number|
+
+| **Name**         | **Type** | **Length** | **Required** | **Description** |
+| :----------------- | :--------- | :----------- | :------------- | :---------------- |
+| orderType        | String   | 16         | Y            | Order Type      |
+| custody_order_id | String   | 64         | Y            | iv order number |
 
 ```json
 {
@@ -1165,34 +1240,35 @@ Business description: 1. XRP, XLM main address is shared by all users,
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custodyOrderId|String|Custody platform transaction unique ID|
-|coinCode |String|Currency Abbreviation|
-|coinName|String|coin name|
-|assetCode |String|Asset Abbreviation|
-|toAddress|String|Recharge destination address (transfer-in address)|
-|addressSourceType|String|Source address type (on-chain; internal)|
-|memo|String|For some memo or tag currencies, return memo or tag string|
-|orderType|enum (deposit / withdraw)|Business transaction type: <br>deposit-recharge order<br>withdraw-withdraw order|
-|orderStatus|enum(-1,0,1,2)|Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
-|orderTimestamp|String|Transaction creation time (order time) date format date format|
-|endTime|Long|Transaction end timestamp (milliseconds)|
-|amount|String|Actual amount value (precision on the chain)|
-|orderAmount|String|Order Amount (Only Withdrawal Orders)|
-|feeCoin|String|Handling fee currency (only withdrawal order)|
-|orderFee|String|Handling fee amount (only withdrawal order)|
-|transactionHash|String|transaction hash|
-|blockHeight|String|Block Height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|tokenAddress|String|Sub-currency|
-|timeStamp|Long|Chain Timestamp|
-|transactionStatus|int|Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation|
-|transactionIndex|String|Transaction Index|
 
+| **Attribute**     | **Type**                  | **Meaning Explanation**                                                                                                         |
+| :------------------ | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| custodyOrderId    | String                    | Custody platform transaction unique ID                                                                                          |
+| coinCode          | String                    | Currency Abbreviation                                                                                                           |
+| coinName          | String                    | coin name                                                                                                                       |
+| assetCode         | String                    | Asset Abbreviation                                                                                                              |
+| toAddress         | String                    | Recharge destination address (transfer-in address)                                                                              |
+| addressSourceType | String                    | Source address type (on-chain; internal)                                                                                        |
+| memo              | String                    | For some memo or tag currencies, return memo or tag string                                                                      |
+| orderType         | enum (deposit / withdraw) | Business transaction type:<br>deposit-recharge order<br>withdraw-withdraw order                                                 |
+| orderStatus       | enum(-1,0,1,2)            | Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed                                     |
+| orderTimestamp    | String                    | Transaction creation time (order time) date format date format                                                                  |
+| endTime           | Long                      | Transaction end timestamp (milliseconds)                                                                                        |
+| amount            | String                    | Actual amount value (precision on the chain)                                                                                    |
+| orderAmount       | String                    | Order Amount (Only Withdrawal Orders)                                                                                           |
+| feeCoin           | String                    | Handling fee currency (only withdrawal order)                                                                                   |
+| orderFee          | String                    | Handling fee amount (only withdrawal order)                                                                                     |
+| transactionHash   | String                    | transaction hash                                                                                                                |
+| blockHeight       | String                    | Block Height                                                                                                                    |
+| blockHash         | String                    | Block Hash                                                                                                                      |
+| chainCoin         | String                    | Chain currency                                                                                                                  |
+| tokenAddress      | String                    | Sub-currency                                                                                                                    |
+| timeStamp         | Long                      | Chain Timestamp                                                                                                                 |
+| transactionStatus | int                       | Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation |
+| transactionIndex  | String                    | Transaction Index                                                                                                               |
 
 ```json
 {
@@ -1227,17 +1303,20 @@ Business description: 1. XRP, XLM main address is shared by all users,
 ```
 
 ---
+
 ### Obtain confirmation transaction records through time query (pendingTransactions)
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode|String|32|N|Currency abbreviation, all currencies will be returned if not passed|
-|orderType|enum(deposit / withdraw;)|32|Y<br>|order transaction type|
-|address|String |128|N |recharge (withdraw) address, all address records will be returned if not passed|
-|beginTime|Long|13|N|Start timestamp (milliseconds), if it is passed in, the transaction whose transaction confirmation time is less than or equal to this will not be returned|
-|endTime|Long|13|N|End timestamp (milliseconds), if passed in, the transaction whose transaction confirmation time is greater than or equal to this will not be returned|
+
+| **Name**  | **Type**                  | **Length** | **Required** | **Description**                                                                                                                                            |
+| :---------- | :-------------------------- | :----------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| coinCode  | String                    | 32         | N            | Currency abbreviation, all currencies will be returned if not passed                                                                                       |
+| orderType | enum(deposit / withdraw;) | 32         | Y<br>        | order transaction type                                                                                                                                     |
+| address   | String                    | 128        | N            | recharge (withdraw) address, all address records will be returned if not passed                                                                            |
+| beginTime | Long                      | 13         | N            | Start timestamp (milliseconds), if it is passed in, the transaction whose transaction confirmation time is less than or equal to this will not be returned |
+| endTime   | Long                      | 13         | N            | End timestamp (milliseconds), if passed in, the transaction whose transaction confirmation time is greater than or equal to this will not be returned      |
+
 ```json
 {
     "id":4880,
@@ -1254,36 +1333,36 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custody_order_id|String|Custody platform transaction unique ID|
-|coinCode |String|Currency Abbreviation|
-|coinName|String|coin name|
-|assetCode |String|Asset Abbreviation|
-|toAddress|String|Recharge destination address (transfer-in address)|
-|addressSourceType|String|Source address type (on-chain; internal)|
-|memo|String|For some memo or tag currencies, return memo or tag string|
-|orderType|enum (deposit / withdraw)|Business transaction type: <br>deposit-recharge order<br>withdraw-withdraw order|
-|orderStatus|enum(-1,0,1,2)|Business transaction status|
-|orderTimestamp|String|Trade creation time (order time) date format|
-|endTime|Long|Transaction end timestamp (milliseconds)|
-|amount|String|Actual amount value (precision on the chain)|
-| | | |
-| | | |
-| | | |
-|transactionHash|String|transaction hash|
-|blockHeight|String|Block Height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|tokenAddress|String|Sub-currency|
-|timeStamp|Long|Chain Timestamp|
-|transactionStatus|int|Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation|
-|transactionIndex|String|Transaction Index|
-|confirmingThreshold|Int|Currency confirmation number threshold (may change dynamically)|
-|confirmedNum|Int|confirmed number of currency|
+
+| **Attribute**       | **Type**                  | **Meaning Explanation**                                                                                                         |
+| :-------------------- | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| custody_order_id    | String                    | Custody platform transaction unique ID                                                                                          |
+| coinCode            | String                    | Currency Abbreviation                                                                                                           |
+| coinName            | String                    | coin name                                                                                                                       |
+| assetCode           | String                    | Asset Abbreviation                                                                                                              |
+| toAddress           | String                    | Recharge destination address (transfer-in address)                                                                              |
+| addressSourceType   | String                    | Source address type (on-chain; internal)                                                                                        |
+| memo                | String                    | For some memo or tag currencies, return memo or tag string                                                                      |
+| orderType           | enum (deposit / withdraw) | Business transaction type:<br>deposit-recharge order<br>withdraw-withdraw order                                                 |
+| orderStatus         | enum(-1,0,1,2)            | Business transaction status                                                                                                     |
+| orderTimestamp      | String                    | Trade creation time (order time) date format                                                                                    |
+| endTime             | Long                      | Transaction end timestamp (milliseconds)                                                                                        |
+| amount              | String                    | Actual amount value (precision on the chain)                                                                                    |
+|                     |                           |                                                                                                                                 |
+|                     |                           |                                                                                                                                 |
+|                     |                           |                                                                                                                                 |
+| transactionHash     | String                    | transaction hash                                                                                                                |
+| blockHeight         | String                    | Block Height                                                                                                                    |
+| blockHash           | String                    | Block Hash                                                                                                                      |
+| chainCoin           | String                    | Chain currency                                                                                                                  |
+| tokenAddress        | String                    | Sub-currency                                                                                                                    |
+| timeStamp           | Long                      | Chain Timestamp                                                                                                                 |
+| transactionStatus   | int                       | Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation |
+| transactionIndex    | String                    | Transaction Index                                                                                                               |
+| confirmingThreshold | Int                       | Currency confirmation number threshold (may change dynamically)                                                                 |
+| confirmedNum        | Int                       | confirmed number of currency                                                                                                    |
 
 ---
-
 
 ```json
 {
@@ -1367,14 +1446,16 @@ Business description: 1. XRP, XLM main address is shared by all users,
     "error": null
 }
 ```
+
 ### Get confirmed transaction details based on id (pendingTransactionById)
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|orderType|Sring|32|Y|Enumeration of deposit order/withdrawal order|
-|custody_order_id|String |64|Y|IV order number|
+
+| **Name**         | **Type** | **Length** | **Required** | **Description**                               |
+| :----------------- | :--------- | :----------- | :------------- | :---------------------------------------------- |
+| orderType        | Sring    | 32         | Y            | Enumeration of deposit order/withdrawal order |
+| custody_order_id | String   | 64         | Y            | IV order number                               |
 
 ```json
 {
@@ -1387,38 +1468,40 @@ Business description: 1. XRP, XLM main address is shared by all users,
     }
 }
 ```
+
 #### Response result:
 
 ** Deposit/Withdrawal:**
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custodyOrderId|String|Custody platform transaction unique ID|
-|coinCode |String|Currency Abbreviation|
-|coinName|String|coin name|
-|assetCode |String|Asset Abbreviation|
-|toAddress|String|Recharge destination address (transfer-in address)|
-| |String|Source address type (on-chain; internal)|
-|memo|String|For some memo or tag currencies, return memo or tag string|
-|orderType|enum|Business transaction type: <br>deposit-recharge order<br>withdraw-withdrawal order|
-|orderStatus|enum|Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
-|orderTimestamp|String|Trade creation time (order time) date format|
-|amount|String|Recharge amount value (on-chain precision)|
-|orderAmount|String|Order Amount (Only Withdrawal Orders)|
-|feeCoin|String|Handling fee currency (only withdrawal order)|
-|orderFee|String|Handling fee amount (only withdrawal order)|
-|transactionHash|String|transaction hash|
-|blockHeight|String|Block Height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|tokenAddress|String|Sub-currency|
-|timeStamp|Long|Chain Timestamp|
-|transactionStatus|int|Chain transaction status|
-|transactionIndex|String|Transaction Index|
-|confirmations|Long|Number of block confirmations (threshold)|
-|confirmedNum|Long|Number of confirmed blocks: how many blocks have been confirmed, the latest height minus the transaction height|
-|endTime|String|End Time|
-|decimals|int|chain precision|
+
+| **Attribute**     | **Type** | **Meaning Explanation**                                                                                         |
+| :------------------ | :--------- | :---------------------------------------------------------------------------------------------------------------- |
+| custodyOrderId    | String   | Custody platform transaction unique ID                                                                          |
+| coinCode          | String   | Currency Abbreviation                                                                                           |
+| coinName          | String   | coin name                                                                                                       |
+| assetCode         | String   | Asset Abbreviation                                                                                              |
+| toAddress         | String   | Recharge destination address (transfer-in address)                                                              |
+|                   | String   | Source address type (on-chain; internal)                                                                        |
+| memo              | String   | For some memo or tag currencies, return memo or tag string                                                      |
+| orderType         | enum     | Business transaction type:<br>deposit-recharge order<br>withdraw-withdrawal order                               |
+| orderStatus       | enum     | Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed                     |
+| orderTimestamp    | String   | Trade creation time (order time) date format                                                                    |
+| amount            | String   | Recharge amount value (on-chain precision)                                                                      |
+| orderAmount       | String   | Order Amount (Only Withdrawal Orders)                                                                           |
+| feeCoin           | String   | Handling fee currency (only withdrawal order)                                                                   |
+| orderFee          | String   | Handling fee amount (only withdrawal order)                                                                     |
+| transactionHash   | String   | transaction hash                                                                                                |
+| blockHeight       | String   | Block Height                                                                                                    |
+| blockHash         | String   | Block Hash                                                                                                      |
+| chainCoin         | String   | Chain currency                                                                                                  |
+| tokenAddress      | String   | Sub-currency                                                                                                    |
+| timeStamp         | Long     | Chain Timestamp                                                                                                 |
+| transactionStatus | int      | Chain transaction status                                                                                        |
+| transactionIndex  | String   | Transaction Index                                                                                               |
+| confirmations     | Long     | Number of block confirmations (threshold)                                                                       |
+| confirmedNum      | Long     | Number of confirmed blocks: how many blocks have been confirmed, the latest height minus the transaction height |
+| endTime           | String   | End Time                                                                                                        |
+| decimals          | int      | chain precision                                                                                                 |
 
 ```json
 {
@@ -1458,10 +1541,11 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode|String|32|Y|Currency abbreviation, all currencies will be returned if not passed|
-|txHash|String|13|Y|Chain transaction hash|
+
+| **Name** | **Type** | **Length** | **Required** | **Description**                                                      |
+| :--------- | :--------- | :----------- | :------------- | :--------------------------------------------------------------------- |
+| coinCode | String   | 32         | Y            | Currency abbreviation, all currencies will be returned if not passed |
+| txHash   | String   | 13         | Y            | Chain transaction hash                                               |
 
 ```json
 {
@@ -1474,34 +1558,36 @@ Business description: 1. XRP, XLM main address is shared by all users,
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custody_order_id|String|Custody platform transaction unique ID|
-|coinCode |String|Currency Abbreviation|
-|coinName|String|coin name|
-|assetCode |String|Asset Abbreviation|
-|toAddress|String|Recharge destination address (transfer-in address)|
-|addressSourceType|String|Source address type (on-chain; internal)|
-|memo|String|For some memo or tag currencies, return memo or tag string|
-|orderType|enum (deposit / withdraw)|Business transaction type: <br>deposit-recharge order<br>withdraw-withdraw order|
-|orderStatus|enum(-1,0,1,2)|Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
-|orderTimestamp|String|Trade creation time (order time) date format time format|
-|endTime|Long|Transaction end timestamp (milliseconds)|
-|amount|String|Actual amount value (precision on the chain)|
-|orderAmount|String|Order Amount (Only Withdrawal Orders)|
-|feeCoin|String|Handling fee currency (only withdrawal order)|
-|orderFee|String|Handling fee amount (only withdrawal order)|
-|transactionHash|String|transaction hash|
-|blockHeight|String|Block Height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|decimals|int|specific gravity precision|
-|tokenAddress|String|Sub-currency|
-|timeStamp|Long|Chain Timestamp|
-|transactionStatus|int|Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation|
-|transactionIndex|String|Transaction Index|
+
+| **Attribute**     | **Type**                  | **Meaning Explanation**                                                                                                         |
+| :------------------ | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| custody_order_id  | String                    | Custody platform transaction unique ID                                                                                          |
+| coinCode          | String                    | Currency Abbreviation                                                                                                           |
+| coinName          | String                    | coin name                                                                                                                       |
+| assetCode         | String                    | Asset Abbreviation                                                                                                              |
+| toAddress         | String                    | Recharge destination address (transfer-in address)                                                                              |
+| addressSourceType | String                    | Source address type (on-chain; internal)                                                                                        |
+| memo              | String                    | For some memo or tag currencies, return memo or tag string                                                                      |
+| orderType         | enum (deposit / withdraw) | Business transaction type:<br>deposit-recharge order<br>withdraw-withdraw order                                                 |
+| orderStatus       | enum(-1,0,1,2)            | Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed                                     |
+| orderTimestamp    | String                    | Trade creation time (order time) date format time format                                                                        |
+| endTime           | Long                      | Transaction end timestamp (milliseconds)                                                                                        |
+| amount            | String                    | Actual amount value (precision on the chain)                                                                                    |
+| orderAmount       | String                    | Order Amount (Only Withdrawal Orders)                                                                                           |
+| feeCoin           | String                    | Handling fee currency (only withdrawal order)                                                                                   |
+| orderFee          | String                    | Handling fee amount (only withdrawal order)                                                                                     |
+| transactionHash   | String                    | transaction hash                                                                                                                |
+| blockHeight       | String                    | Block Height                                                                                                                    |
+| blockHash         | String                    | Block Hash                                                                                                                      |
+| chainCoin         | String                    | Chain currency                                                                                                                  |
+| decimals          | int                       | specific gravity precision                                                                                                      |
+| tokenAddress      | String                    | Sub-currency                                                                                                                    |
+| timeStamp         | Long                      | Chain Timestamp                                                                                                                 |
+| transactionStatus | int                       | Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation |
+| transactionIndex  | String                    | Transaction Index                                                                                                               |
 
 ```json
 {
@@ -1535,14 +1621,14 @@ Business description: 1. XRP, XLM main address is shared by all users,
 }
 ```
 
-
 ### Get transaction block height (blockHeight)
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|chainCoin|String|32|N|Mainnet coin, default not to fill in to get all data|
+
+| **Name**  | **Type** | **Length** | **Required** | **Description**                                      |
+| :---------- | :--------- | :----------- | :------------- | :----------------------------------------------------- |
+| chainCoin | String   | 32         | N            | Mainnet coin, default not to fill in to get all data |
 
 ```json
 {
@@ -1553,13 +1639,16 @@ Business description: 1. XRP, XLM main address is shared by all users,
     }
 }
 ```
+
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|coinCode |String|Currency Abbreviation|
-|blockHeight|String|Block Height|
-|chainCoin|String|Mainnet Coin|
+
+| **Attribute** | **Type** | **Meaning Explanation** |
+| :-------------- | :--------- | :------------------------ |
+| coinCode      | String   | Currency Abbreviation   |
+| blockHeight   | String   | Block Height            |
+| chainCoin     | String   | Mainnet Coin            |
+
 ```
 {
     "jsonrpc": "2.0",
@@ -1640,10 +1729,11 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### **Request parameters:**
 
-|**Name**|**Type**|**Length**|**Required**|**Description**|
-|:----|:----|:----|:----|:----|
-|coinCode|String|32|Y|Currency abbreviation, all currencies will be returned if not passed|
-|blockHeight|Long|13|Y|Block height on the chain|
+
+| **Name**    | **Type** | **Length** | **Required** | **Description**                                                      |
+| :------------ | :--------- | :----------- | :------------- | :--------------------------------------------------------------------- |
+| coinCode    | String   | 32         | Y            | Currency abbreviation, all currencies will be returned if not passed |
+| blockHeight | Long     | 13         | Y            | Block height on the chain                                            |
 
 ```json
 {
@@ -1659,32 +1749,33 @@ Business description: 1. XRP, XLM main address is shared by all users,
 
 #### Response result:
 
-|**Attribute**|**Type**|**Meaning Explanation**|
-|:----|:----|:----|
-|custody_order_id|String|Custody platform transaction unique ID|
-|coinCode |String|Currency Abbreviation|
-|coinName|String|coin name|
-|assetCode |String|Asset Abbreviation|
-|toAddress|String|Recharge destination address (transfer-in address)|
-|addressSourceType|String|Source address type (on-chain; internal)|
-|memo|String|For some memo or tag currencies, return memo or tag string|
-|orderType|enum (deposit / withdraw)|Business transaction type: <br>deposit-recharge order<br>withdraw-withdraw order|
-|orderStatus|enum(-1,0,1,2)|Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
-|orderTimestamp|String|Trade creation time (order time) date format|
-|endTime|Long|Transaction end timestamp (milliseconds)|
-|amount|String|Actual amount value (precision on the chain)|
-|orderAmount|String|Order Amount (Only Withdrawal Orders)|
-|feeCoin|String|Handling fee currency (only withdrawal order)|
-|orderFee|String|Handling fee amount (only withdrawal order)|
-|transactionHash|String|transaction hash|
-|blockHeight|String|Block Height|
-|blockHash|String|Block Hash|
-|chainCoin|String|Chain currency|
-|decimals|int|specific gravity precision|
-|tokenAddress|String|Sub-currency|
-|timeStamp|Long|Chain Timestamp|
-|transactionStatus|int|Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation|
-|transactionIndex|String|Transaction Index|
+
+| **Attribute**     | **Type**                  | **Meaning Explanation**                                                                                                         |
+| :------------------ | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| custody_order_id  | String                    | Custody platform transaction unique ID                                                                                          |
+| coinCode          | String                    | Currency Abbreviation                                                                                                           |
+| coinName          | String                    | coin name                                                                                                                       |
+| assetCode         | String                    | Asset Abbreviation                                                                                                              |
+| toAddress         | String                    | Recharge destination address (transfer-in address)                                                                              |
+| addressSourceType | String                    | Source address type (on-chain; internal)                                                                                        |
+| memo              | String                    | For some memo or tag currencies, return memo or tag string                                                                      |
+| orderType         | enum (deposit / withdraw) | Business transaction type:<br>deposit-recharge order<br>withdraw-withdraw order                                                 |
+| orderStatus       | enum(-1,0,1,2)            | Business transaction status:<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed                                     |
+| orderTimestamp    | String                    | Trade creation time (order time) date format                                                                                    |
+| endTime           | Long                      | Transaction end timestamp (milliseconds)                                                                                        |
+| amount            | String                    | Actual amount value (precision on the chain)                                                                                    |
+| orderAmount       | String                    | Order Amount (Only Withdrawal Orders)                                                                                           |
+| feeCoin           | String                    | Handling fee currency (only withdrawal order)                                                                                   |
+| orderFee          | String                    | Handling fee amount (only withdrawal order)                                                                                     |
+| transactionHash   | String                    | transaction hash                                                                                                                |
+| blockHeight       | String                    | Block Height                                                                                                                    |
+| blockHash         | String                    | Block Hash                                                                                                                      |
+| chainCoin         | String                    | Chain currency                                                                                                                  |
+| decimals          | int                       | specific gravity precision                                                                                                      |
+| tokenAddress      | String                    | Sub-currency                                                                                                                    |
+| timeStamp         | Long                      | Chain Timestamp                                                                                                                 |
+| transactionStatus | int                       | Transaction status on the chain: 1-success on the chain, 1 failure on the chain, 2 rollback on the chain, 10 block confirmation |
+| transactionIndex  | String                    | Transaction Index                                                                                                               |
 
 ```json
 {
@@ -1717,4 +1808,3 @@ Business description: 1. XRP, XLM main address is shared by all users,
     "error": null
 }
 ```
-
