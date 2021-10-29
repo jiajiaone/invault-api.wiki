@@ -105,7 +105,7 @@ public class ApplyDemo {
 ```
 
 # Transaction sequence diagram
-## Recharge process
+## Deposit process
 ![](https://uploader.shimo.im/f/rg4HmUHDgEGz6CFS.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzU0ODk4ODUsImciOiJXZ2NKeEhxZEpoM3Y4ZHc5IiwiaWF0IjoxNjM1NDg5NTg1LCJ1c2VySWQiOjcwNjg4NDI1fQ.MWclIY58kU-vlDCicOVyH4uIcFOJ1BIpHscyKLAqNzc)
 
 ## Withdrawal process
