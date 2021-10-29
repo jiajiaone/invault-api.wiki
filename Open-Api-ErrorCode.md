@@ -1,22 +1,22 @@
-# 错误代码
+# Error code
 
-当invault发生错误的时候，会返回给客户端统一格式的数据
+When an error occurs in invault, it will return the data in a unified format to the client
 
-## 业务错误代码
-|错误码|含义解释|
+## Business error code
+|error code|Meaning interpretation|
 |:----|:----|
-|02004|timeStamp参数缺少|
-|02005|keyStr参数缺少|
-|02006|keyStr参数绑定密钥不存在|
-|02007|Signature headers miss -- Api签名Header缺失|
-|02008|Signature verify fail -- Api签名验证失败|
-|02009|无法获取请求方ip地址|
-|02010|ip白名单限制|
-|02011|解密失败|
-|02012|不符合JSON-RPC参数规范|
-|02013|method访问标识有误|
-|02014|重复请求|
-|02015|keyStr参数状态不支持访问|
+|02004|timeStamp Parameter is missing|
+|02005|keyStr Parameter is missing|
+|02006|keyStr parameter binding key does not exist|
+|02007|Signature headers miss|
+|02008|Signature verify fail|
+|02009|Unable to get the requester ip address|
+|02010|ip whitelist restriction|
+|02011|Decryption failed|
+|02012|Does not conform to the JSON-RPC parameter specification|
+|02013|The method access ID is wrong|
+|02014|Repeat request|
+|02015|The keyStr parameter status does not support access|
 |02050|keyStr绑定的钱包不存在|
 |02051|资产信息不存在|
 |02052|币种信息不存在|
@@ -32,12 +32,12 @@
 ## 网络错误代码
 |**HTTP错误代码**|**含义解释**|
 |:----|:----|
-|400|Bad Request -- 错误的请求|
-|401|Unauthorized -- API key 或者签名，时间戳有误|
-|403|Forbidden -- 禁止访问|
-|404|Not Found -- 未找到请求的资源|
-|405|Method Not Allowed -- 使用的 HTTP 方法不适用于请求的资源|
-|406|Not Acceptable -- 请求的内容格式不是 JSON|
-|429|Too Many Requests -- 请求受限，请降低请求频率|
-|500|Internal Server Error -- 服务内部错误，请稍后再进行尝试|
-|503|Service Unavailable -- 服务不可用，请稍后再进行尝试|
+|400|Bad Request|
+|401|Unauthorized|
+|403|Forbidden|
+|404|Not Found|
+|405|Method Not Allowed|
+|406|Not Acceptable |
+|429|Too Many Requests |
+|500|Internal Server Error |
+|503|Service Unavailable please try again later|
