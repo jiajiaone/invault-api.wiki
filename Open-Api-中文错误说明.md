@@ -8,8 +8,8 @@
 |02004|timeStamp参数缺少|
 |02005|keyStr参数缺少|
 |02006|keyStr参数绑定密钥不存在|
-|02007|Signature headers miss -- Api签名参数缺失|
-|02008|Signature verify fail -- Api签名验证失败|
+|02007|签名参数缺失|
+|02008|签名验证失败|
 |02009|无法获取请求方ip地址|
 |02010|ip白名单限制|
 |02011|解密失败|
