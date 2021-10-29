@@ -8,105 +8,107 @@
 5. Follow the request instructions and interface details to access the interface
 6. Docking access interface sequence, see transaction sequence diagram for details
 
-# 密钥生成说明
-为了保证账户及资产安全，请求接口参数需要使用签名手段保证安全，
-其中签名需要生成公私密钥对。
+# Key generation instructions
+In order to ensure the security of accounts and assets, the request interface parameters need to use signature means to ensure security,
+The signature needs to generate a public-private key pair.
 
-1. 下载工具SDK-java-sdk-v1，[下载地址](https://github.com/jiajiaone/invault-api/blob/main/java-sdk-v1.jar)
-2. 加载至项目中使用工具类中RSAUtils.genKeyPair方法生成公私钥
+1. Download tool SDK-java-sdk-v1，[download link](https://github.com/jiajiaone/invault-api/blob/main/java-sdk-v1.jar)
+2. Load into the project and use the RSAUtils.genKeyPair method in the tool class to generate public and private keys
 
-sdk中密钥生成示例:**详情可以看sdk中GenerateDemo类**
+Example of key generation in sdk:**For details, see the GenerateDemo class in the SDK**
 
 ```
 public class GenerateDemo {
     public static void main(String[] args) {
-        // 1.生成公私密钥对,仅生成一次即可
+        // 1.Generate a public-private key pair, just generate it once
         Map<String,String> keyMap = RSAUtils.genKeyPair();
-        // 获取私钥，用于加密信息
+        // Obtain the private key, which is used to encrypt information
         String privateKey = keyMap.get("privateKey");
-        System.out.println("随机生成的私钥为:" + privateKey);
-        // 获取公钥，用于平台绑定
+        System.out.println("The randomly generated private key is:" + privateKey);
+        // Obtain the public key for platform binding
         String publicKey = keyMap.get("publicKey");
-        System.out.println("随机生成的公钥为:" + publicKey);
+        System.out.println("The randomly generated public key is:" + publicKey);
     }
 }
 ```
 
-# 签名算法-RSA
-Invault平台使用RSA技术利用生成的公私钥进行签名验证，保证数据传输过程的安全性。
-1. privateKey - 私钥加签
-2. publicKey - 公钥验签
+# Signature algorithm - RSA
+The Invault platform uses RSA technology to use the generated public and private keys for signature verification to ensure the security of the data transmission process.
 
-sdk中加签示例:**详情可以看sdk中SignDemo类**
+1. privateKey - Private key signature
+2. publicKey - Public key verification
+
+Example of endorsement in sdk:**see the SignDemo class in the SDK**
 ```
     public static void main(String[] args) {
-        // 字符串
-        String data = "需要加签的数据";
+        // String
+        String data = "Data that needs to be signed";
 
-        // 生成签名-- privateKey 为生成的私钥
+        // Generate signature - privateKey is the generated private key
         String sign = SignUtils.sign(privateKey,data);
-        System.out.println("生成签名:"+sign);
+        System.out.println("Generate signature:"+sign);
 
-        // 验证签名-- 
+        // Verify signature-- 
         Boolean result = SignUtils.verifySign(data,sign,publicKey);
-        System.out.println("验签结果:"+result);
+        System.out.println("Verification result:"+result);
     }
 ```
 
 
-# JSON-RPC 2.0 规范
-为了保持对接过程中的数据规范，采用JSON-RPC 2.0规范，
+# JSON-RPC 2.0 specification
+In order to maintain the data specification during the docking process, the JSON-RPC 2.0 specification is adopted,
 
-工具SDK中已提供封装方法和使用说明类：**RPCResult**
+Package methods and instructions for use have been provided in the tool SDK：**RPCResult**
 
-规范详情可见，[文档说明手册](https://www.jsonrpc.org/specification)
 
-# 对接需要参数示例
+Specification details can be seen，[Documentation manual](https://www.jsonrpc.org/specification)
 
-**详情可以看sdk中ApplyDemo类**
+# Examples of parameters required for docking
+
+**see the ApplyDemo class in the SDK**
 
 ```
 public class ApplyDemo {
     /**
-     * 假设生成私钥如下
+     * Suppose the private key is generated as follows
      */
     private static String privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFA...........";
     /**
-     * 完成api设置，保存公钥后平台返回key如下
+     * After completing the api settings and saving the public key, the platform returns the key as follows
      */
     private static String keyStr = "83c846b2433348da837b3aeb2e76fea6";
     public static void main(String[] args) {
-        // DemoMessage为参数实体
+        // DemoMessage entity
         DemoMessage message = new DemoMessage();
-        message.setName("小明");
+        message.setName("xiaoming");
         message.setAge(18);
-        message.setAddress("上海市");
+        message.setAddress("shanghai");
         
-        // 符合JSON-RPC 2.0 ， queryAssetList为每个接口的method
+        // Comply with JSON-RPC 2.0, queryAssetList is the method of each interface
         RPCResult rpcResult = RPCResult.placeDate("queryAssets",message);
         
-        // 转化为json字符串
+        // Convert to json string
         String data = JSON.toJSONString(rpcResult);
         
-        System.out.println("header头部信息~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("header information~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         Long timeStamp = SignUtils.getCurrentTimestamp();
-        System.out.println("当前时间戳:"+ timeStamp);
-        System.out.println("平台返回key:"+ keyStr);
+        System.out.println("Current timestamp:"+ timeStamp);
+        System.out.println("Platform return key:"+ keyStr);
         
-        // 生成签名--
+        // Generate signature--
         String sign = SignUtils.sign(privateKey,data);
-        System.out.println("生成签名:"+sign);
-        System.out.println("body信息~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
-        System.out.println("正常参数:"+data);
+        System.out.println("Generate signature:"+sign);
+        System.out.println("body information~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("Normal parameters:"+data);
     }
 }
 ```
 
-# 交易时序图
-## 充值流程
+# Transaction sequence diagram
+## Recharge process
 ![](https://uploader.shimo.im/f/5fNhv9ZPZPYnPABR.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMTYwMzIsImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzE1NzMyLCJ1c2VySWQiOjcwNjg4NDI1fQ.tG5CjwgBkWWER8wQRaxrCA_r7HIJoqQngOBQXK1m0iA)
 
-## 提币流程
+## Withdrawal process
 ![](https://uploader.shimo.im/f/3TPXJSLZxFtqELja.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzOTEwMDksImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzkwNzA5LCJ1c2VySWQiOjcwNjg4NDI1fQ.FwBamfxULEuS0jmvTCKj2vfeC6Axvu0HFLno5REeGdA)
 
 
