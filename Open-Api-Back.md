@@ -1,515 +1,474 @@
-**描述：**
-提供API服务时，为了保证使用API调用的内容安全，及对接方业务需要使用或集成相关数据，可以配置回调地址。
+**describe：**
+When providing API services, in order to ensure the security of the content of the API call, and the counterparty
+business needs to use or integrate relevant data, the callback address can be configured.
 
-每个钱包可以添加一套回调地址/类型，填写回调地址，回调地址必须以https:// 开头的域名地址，不支持自定义端口。
+Each wallet can add a set of callback address/type, fill in the callback address, the callback address must start with
+https:// domain name address, does not support custom ports.
 
-# 回调地址使用流程
-1. 在平台-API管理>API回调中设置回调地址且验证，详情可见配置说明
-1. 为了数据安全性，请求过程依旧采用签名机制，详情可见签名算法-RSA
-1. OpenApi推送数据，详情可见使用说明及参数说明
+# Callback address usage process
 
-# 配置说明
-平台操作界面
-// API回调界面
+1. Set the callback address and verify in Platform-API Management>API Callback, specific configuration instructions
+2. For data security, the signature mechanism is still used in the request process. For details, see Signature
+   Algorithm-RSA
+3. OpenApi push data, please refer to the instructions for use and parameter descriptions for details
 
+# Configuration instructions
 
-**界面必要说明**
+Platform operation interface // API callback interface
 
-**invault Key**：平台提供的公钥，用于验签
+**Necessary instructions for the interface**
 
-**invault Ip**：平台请求回调地址时的ip地址，使用方可以依据ip设置自己IP安全名单
+**invault Key**：The public key provided by the platform is used for signature verification
 
+**invault Ip**：The ip address when the platform requests the callback address. Users can set their own IP security list
+according to ip
 
+**Callback type**：According to different business，The platform currently provides three operations
 
-**回调类型**：根据业务不同，平台目前提供三种类型操作
+1.Withdrawal confirmation: For safety, reconfirm that the withdrawal order belongs to the user system
 
-1.提币确认：为了安全，再次确认提币订单属于使用方系统
+2.Hash backfill: notify the user of the hash value of the order
 
-2.Hash回填：通知使用方订单的hash值
+3.Transaction notification: notification of the current transaction operation result (this notification will be sent
+when the withdrawal/recharge transaction is successful and rollback occurs.)
 
-3.交易通知：当前交易操作的结果告知( 当提现/充值交易成功和发生回滚时，发送该通知。)
+**Matters needing attention**：
 
+1. After adding the callback address, the status is not open, you need to click Verify to enter the verify callback
+   address page, and the status will be opened after the verification is passed.
+2. The verification callback address will select different parameters according to the type of callback created, so when
+   the user receives the body, the default string passed in is JSON format.
+3. When the platform verifies the callback, it needs to receive the correct return parameters. For details, please refer
+   to the parameter description.
 
+# Parameter Description
 
-**注意事项**：
+## Withdrawal confirmation
 
-1.添加回调地址后，状态为未开启的状态，需要点击验证，进入页面对回调地址进行验证，校验通过后状态开启。
+**Description**: When there is a withdrawal request, it will request confirmation from your callback address, and return
+the specified result before proceeding with the withdrawal transaction.
 
-2.验证回调地址会根据创建回调类型选择不同的传参，因此使用方接收时body默认传入JSON格式字符串。
+If you do not receive a clear return, we will repeatedly push to you. After a certain number of times, the push will
+fail.
 
-3.平台验证回调时候，需要接受到正确的返回参数，具体可以查看参数说明
+The status of the withdrawal transaction will be in the "waiting for the second confirmation callback" status,
 
+You can find the record in API Management>AP Callback>API Callback Record on the Invault service web side and click to
+push again or contact Invault customer service.
 
-# 参数说明
-## 提币确认
-**描述**：当有提现请求时，将向您的回调地址请求确认，返回指定结果才继 续提现交易。
+For your safety, we recommend that you set this callback URL
 
-如果没有收到明确返回，我们将重复给您推送，达到一定次数后，推送失败，
+The added callback URL should be a server isolated from the storage API Key private key (to prevent a single point of
+risk of one of the servers being compromised), such as an isolated risk control engine service, etc.;
 
-该提现交易状态将处于“等待二次确认回调”状态，
+### Request parameters
 
-您可以在Invault服务WEB端的API管理>AP回调>API回调记录里找到该条记录点击重新推送或者联系Invault客服。
-
-为了您的安全起见，我们推荐您设置此回调 URL
-
-添加的回调 URL 应该是一台与存储 API Key 私钥隔离的服务器（防止其中一台服务器被攻破的单点风险），比如隔离的风控引擎服务等；
-
-### 请求参数
-|名称|类型|描述|
+|Name|Type|Description| 
 |--|--|--|
-|externalOrderId  |String  |托管平台交易唯一ID  |
-|assetCode  |String  |资产简称  |
-|coinCode|String  |币种简称  |
-|createTime|Long  |创建时间  |
-|memo|String  |对于部分memo或tag币种, 返回memo或tag字符串  |
-|orderAmount|String  |订单金额数值 （链上精度）  |
-|orderNumber|String  |订单编号  |
-|orderStatus|enum |业务交易状态：-1-Pending review 0-In progress 1-Success 2-Failed  |
-|orderType|enum |业务交易类型：deposit-充值订单 withdraw-提币订单  |
-|spaceNo|String  |钱包编号  |
-|toAddress|String  |充值目标地址（转入地址）  |
+|externalOrderId |String |The unique ID of the escrow platform transaction |
+|assetCode |String |Asset abbreviation | |coinCode|String |coinCode abbreviation | |createTime|Long |Created time |
+|memo|String |For some memo or tag currencies, return memo or tag string | |orderAmount|String |Order amount value (
+on-chain precision)  | |orderNumber|String |Order number | |orderStatus|enum |Business transaction status：-1-Pending
+review 0-In progress 1-Success 2-Failed | |orderType|enum |Business transaction type：deposit-Top-up order
+withdraw-Withdrawal order | |spaceNo|String |Wallet number | |toAddress|String |Recharge destination address (
+transfer-in address)  |
 
-### 请求参数样例
-```json
-{
-	"assetCode": "ETH",
-	"coinCode": "ETH",
-	"createTime": 1634626127000,
-	"externalOrderId": "LXT123",
-	"memo": "ee",
-	"orderAmount": 0.000400000000000000,
-	"orderNumber": "O1450353213868867584",
-	"orderStatus": -1,
-	"orderType": "withdraw",
-	"spaceNo": "SP1450305044011286528",
-	"toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767"
-}
-```
-
-## Hash回填
-**描述**：当提现交易广播到链上后会有一个Hash值回填。
-
-如果连续广播3次后广播失败了，但是被打包到链上，在订单成功后，
-
-同步链上数据订单哈希依旧需要回调通知hash回填。
-
-### 请求参数
-|名称|类型|描述|
-|--|--|--|
-|externalOrderId  |String  |托管平台交易唯一ID  |
-|transactionHash  |String  |交易哈希  |
-|transactionIndex  |String  |偏移  |
-|fromAddress  |String  |来源地址  |
-
-### 请求参数样例
-```json
-{
-	"amount": 0.000300000000000000,
-	"approveStatus": 0,
-	"assetCode": "ETH",
-	"blockHash": "0x1da7ebb2e6fc1944ee2d1eca06828380ba69faf5a5da2d7bff8da8910626e158",
-	"blockHeight": 11258060,
-	"coinCode": "ETH",
-	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
-	"createTime": 1634626127000,
-	"createUser": "1a470c5cc8dd405f95dd6b674c8d3660",
-	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
-	"del": false,
-	"externalOrderId": "LXT123",
-	"feeCoin": "ETH",
-	"id": 232,
-	"memo": "ee",
-	"operMemo": "System automatic approval",
-	"operStatus": 2,
-	"operTime": 1634628246000,
-	"operUserNo": "Admin",
-	"orderAmount": 0.000400000000000000,
-	"orderFee": 0.000100000000000000,
-	"orderNumber": "O1450353213868867584",
-	"orderStatus": 1,
-	"orderTime": 1634626127097,
-	"orderType": "withdraw",
-	"spaceNo": "SP1450305044011286528",
-	"toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767",
-	"tradeType": "default_trade",
-	"transactionFee": 0.000235300000000000,
-	"transactionHash": "0x9d62e24e447a46ccd66e21780f3033d3b5e36eb490265aff04d870f2f43abff3",
-	"transactionIndex": 15,
-	"transactionStatus": 10,
-	"updateTime": 1634628261000
-}
-```
-
-## 交易通知
-### 提币最终通知
-**描述**：对于提币交易成功的消息，IV系统推送采用至少成功一次的策略,
-
-推送提币订单包括链上订单和内部订单。当对接方收到IV系统 的通知之后, 
-
-需要根据里面具体的 Id 字段调用 IV交易查询接口, 才能够确认交易的正确性，不能仅依靠通知接口入账出账。
-
-#### 请求参数
-|名称|类型|描述|
-|--|--|--|
-|custodyOrderId  |String  |托管平台交易唯一ID  |
-|coinCode   |String  |币种简称  |
-|coinName   |String  |币种名称  |
-|assetCode    |String  |币种简称  |
-|coinCode   |String  |资产简称  |
-|toAddress   |String  |充值目标地址（转入地址）  |
-|addressSourceType   |String  |来源地址类型（链上；内部）  |
-|memo   |String  |对于部分memo或tag币种, 返回memo或tag字符串  |
-|orderType   |enum |业务交易类型：deposit-充值订单，withdraw-提币订单  |
-|orderStatus   |enum  |业务交易状态：-1-Pending review，0-In progress，1-Success，2-Failed  |
-|orderTimestamp   |String  |交易创建时间   （订单时间）日期格式  |
-|endTime   |Long |交易结束时间戳（毫秒）  |
-|amount   |String  |提币金额数值 （实际）  |
-|orderAmount   |String  |订单金额  |
-|feeCoin   |String  |手续费币种  |
-|orderFee   |String  |手续费金额  |
-|transactionHash   |String  |交易哈希  |
-|blockHeight   |String  |区块高度  |
-|blockHash   |String  |区块哈希  |
-|chainCoin   |String  |链币种  |
-|tokenAddress   |String  |子币种  |
-|timeStamp   |Long |链上时间戳  |
-|transactionStatus   |Integer  |链上交易状态:1-链上成功，-1-链上失败，2-链上回滚，10-区块确认中  |
-|transactionIndex   |String  |交易索引  |
-|fromAddress   |String  |来源地址  |
-
-
-#### 请求参数样例
+### Sample request parameters
 
 ```json
 {
-	"amount": 0.009900000000000000,
-	"approveStatus": 0,
-	"assetCode": "ETH",
-	"blockHash": "0x8aa7dab8959cf28a574b15c00412a4a931b06e070f15356a6d56cf5fc28f737d",
-	"blockHeight": 11258093,
-	"coinCode": "ETH",
-	"companyUuid": "6b26671f089b422db88b6da1e7ce3f69",
-	"createTime": 1634629466000,
-	"createUser": "c0ef7dea47724f1ebeb1a89820083ba1",
-	"customerUuid": "c0ef7dea47724f1ebeb1a89820083ba1",
-	"del": false,
-	"feeCoin": "ETH",
-	"fromAddress": "0xfb91a25e3bc90e1ec15e919c3e2a6a06aff2b1ed",
-	"id": 234,
-	"memo": "",
-	"operMemo": "System automatic approval",
-	"operStatus": 2,
-	"operTime": 1634629506000,
-	"operUserNo": "Admin",
-	"orderAmount": 0.010000000000000000,
-	"orderFee": 0.000100000000000000,
-	"orderNumber": "O1450367218171772928",
-	"orderStatus": 1,
-	"orderTime": 1634629465989,
-	"orderType": "withdraw",
-	"spaceNo": "SP1450353836207112192",
-	"toAddress": "0x868d16B704D30713B521C0dA9165AAC0910Ea420",
-	"tradeType": "default_trade",
-	"transactionFee": 0.000241280000000000,
-	"transactionHash": "0x9d62e24e447a46ccd66e21780f3033d3b5e36eb490265aff04d870f2f43abff3",
-	"transactionIndex": 16,
-	"transactionStatus": 1,
-	"updateTime": 1634629542000
+  "assetCode": "ETH",
+  "coinCode": "ETH",
+  "createTime": 1634626127000,
+  "externalOrderId": "LXT123",
+  "memo": "ee",
+  "orderAmount": 0.000400000000000000,
+  "orderNumber": "O1450353213868867584",
+  "orderStatus": -1,
+  "orderType": "withdraw",
+  "spaceNo": "SP1450305044011286528",
+  "toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767"
 }
 ```
 
-### 提币回滚通知
-**描述**：当提币订单成功后出现回滚，IV系统会将订单的业务状态和链上状态推送给对接方，
+## Hash backfill
 
-当回滚订单状态人工处理好后也重新推送给对接方。对接方收到回滚订单通知后需要进行处理
+**describe**：When the withdrawal transaction is broadcast to the chain, there will be a Hash value backfilled.
 
-#### 请求参数
-|名称|类型|描述|
-|--|--|--|
-|custodyOrderId  |String  |托管平台交易唯一ID  |
-|coinCode   |String  |币种简称  |
-|coinName   |String  |币种名称  |
-|assetCode    |String  |币种简称  |
-|coinCode   |String  |资产简称  |
-|toAddress   |String  |充值目标地址（转入地址）  |
-|addressSourceType   |String  |来源地址类型（链上；内部）  |
-|memo   |String  |对于部分memo或tag币种, 返回memo或tag字符串  |
-|orderType   |enum |业务交易类型：deposit-充值订单，withdraw-提币订单  |
-|orderStatus   |enum  |业务交易状态：-1-Pending review，0-In progress，1-Success，2-Failed  |
-|orderTimestamp   |String  |交易创建时间   （订单时间）日期格式  |
-|endTime   |Long |交易结束时间戳（毫秒）  |
-|amount   |String  |提币金额数值 （实际）  |
-|orderAmount   |String  |订单金额  |
-|feeCoin   |String  |手续费币种  |
-|orderFee   |String  |手续费金额  |
-|transactionHash   |String  |交易哈希  |
-|blockHeight   |String  |区块高度  |
-|blockHash   |String  |区块哈希  |
-|chainCoin   |String  |链币种  |
-|tokenAddress   |String  |子币种  |
-|timeStamp   |Long |链上时间戳  |
-|transactionStatus   |Integer  |链上交易状态:1-链上成功，-1-链上失败，2-链上回滚，10-区块确认中  |
-|transactionIndex   |String  |交易索引  |
-|fromAddress   |String  |来源地址  |
+If the broadcast fails after three consecutive broadcasts, but is packaged on the chain, after the order is successful,
 
-#### 请求参数样例
+The data order hash on the synchronization chain still needs a callback to notify the hash backfill.
+
+### Request parameter
+
+|Name|Type|Description| |--|--|--| |externalOrderId |String |The unique ID of the escrow platform transaction |
+|transactionHash |String |Transaction hash | |transactionIndex |String |Offset | |fromAddress |String |Source address |
+
+### Sample request parameters
+
 ```json
 {
-	"amount": 0.000300000000000000,
-	"approveStatus": 0,
-	"assetCode": "ETH",
-	"blockHash": "0x1da7ebb2e6fc1944ee2d1eca06828380ba69faf5a5da2d7bff8da8910626e158",
-	"blockHeight": 11258060,
-	"chainCoin": "ETH",
-	"coinCode": "ETH",
-	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
-	"createTime": 1634626127000,
-	"createUser": "1a470c5cc8dd405f95dd6b674c8d3660",
-	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
-	"del": false,
-	"externalOrderId": "LXT123",
-	"feeCoin": "ETH",
-	"fromAddress": "0xfb91a25e3bc90e1ec15e919c3e2a6a06aff2b1ed",
-	"id": 232,
-	"memo": "ee",
-	"operMemo": "区块回滚导致需要人工处理",
-	"operStatus": 4,
-	"operTime": 1634628246000,
-	"operUserNo": "Admin",
-	"orderAmount": 0.000400000000000000,
-	"orderFee": 0.000100000000000000,
-	"orderNumber": "O1450353213868867584",
-	"orderStatus": 1,
-	"orderTime": 1634626127097,
-	"orderType": "withdraw",
-	"spaceNo": "SP1450305044011286528",
-	"toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767",
-	"tradeType": "default_trade",
-	"transactionFee": 0.000235300000000000,
-	"transactionHash": "0xc92b32d7914e0bd24cc01c94c3d76b5fb285ecd57222c830d1a70efd53559ad6",
-	"transactionIndex": 15,
-	"transactionStatus": -1/0/1/2,
-	"updateTime": 1634633173000
+  "amount": 0.000300000000000000,
+  "approveStatus": 0,
+  "assetCode": "ETH",
+  "blockHash": "0x1da7ebb2e6fc1944ee2d1eca06828380ba69faf5a5da2d7bff8da8910626e158",
+  "blockHeight": 11258060,
+  "coinCode": "ETH",
+  "companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+  "createTime": 1634626127000,
+  "createUser": "1a470c5cc8dd405f95dd6b674c8d3660",
+  "customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+  "del": false,
+  "externalOrderId": "LXT123",
+  "feeCoin": "ETH",
+  "id": 232,
+  "memo": "ee",
+  "operMemo": "System automatic approval",
+  "operStatus": 2,
+  "operTime": 1634628246000,
+  "operUserNo": "Admin",
+  "orderAmount": 0.000400000000000000,
+  "orderFee": 0.000100000000000000,
+  "orderNumber": "O1450353213868867584",
+  "orderStatus": 1,
+  "orderTime": 1634626127097,
+  "orderType": "withdraw",
+  "spaceNo": "SP1450305044011286528",
+  "toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767",
+  "tradeType": "default_trade",
+  "transactionFee": 0.000235300000000000,
+  "transactionHash": "0x9d62e24e447a46ccd66e21780f3033d3b5e36eb490265aff04d870f2f43abff3",
+  "transactionIndex": 15,
+  "transactionStatus": 10,
+  "updateTime": 1634628261000
 }
 ```
 
-### 充值最终通知
-描述：对于充值交易成功的消息，IV系统推送采用至少成功一次的策略,推送充值订单包括链上订单和内部订单。
+## Transaction notification
 
-当对接方收到IV系统 的通知之后, 需要根据里面具体的 Id 字段调用 IV交易查询接口, 才能够确认交易的正确性，不能仅依靠通知接口入账出账。
+### Final notice of withdrawal
 
-#### 请求参数
-|名称|类型|描述|
-|--|--|--|
-|custodyOrderId  |String  |托管平台交易唯一ID  |
-|coinCode   |String  |币种简称  |
-|coinName   |String  |币种名称  |
-|assetCode    |String  |币种简称  |
-|coinCode   |String  |资产简称  |
-|toAddress   |String  |充值目标地址（转入地址）  |
-|addressSourceType   |String  |来源地址类型（链上；内部）  |
-|memo   |String  |对于部分memo或tag币种, 返回memo或tag字符串  |
-|orderType   |enum |业务交易类型：deposit-充值订单，withdraw-提币订单  |
-|orderStatus   |enum  |业务交易状态：-1-Pending review，0-In progress，1-Success，2-Failed  |
-|orderTimestamp   |String  |交易创建时间   （订单时间）日期格式  |
-|endTime   |Long |交易结束时间戳（毫秒）  |
-|amount   |String  |提币金额数值 （实际）  |
-|orderAmount   |String  |订单金额  |
-|feeCoin   |String  |手续费币种  |
-|orderFee   |String  |手续费金额  |
-|transactionHash   |String  |交易哈希  |
-|blockHeight   |String  |区块高度  |
-|blockHash   |String  |区块哈希  |
-|chainCoin   |String  |链币种  |
-|tokenAddress   |String  |子币种  |
-|timeStamp   |Long |链上时间戳  |
-|transactionStatus   |Integer  |链上交易状态:1-链上成功，-1-链上失败，2-链上回滚，10-区块确认中  |
-|transactionIndex   |String  |交易索引  |
-|fromAddress   |String  |来源地址  |
+**describe**：For the news that the withdrawal transaction is successful, the IV system push adopts a strategy of at
+least one success,
 
-#### 请求参数样例
+Push withdrawal orders include on-chain orders and internal orders. When the counterparty receives the notification from
+the IV system,
+
+You need to call the IV transaction query interface according to the specific Id field in it to confirm the correctness
+of the transaction, and you cannot rely on the notification interface to enter and exit the account.
+
+#### Request parameter
+
+|Name|Type|Description| |--|--|--| |custodyOrderId |String |Custody platform transaction unique ID | |coinCode |String
+|Coin abbreviation | |coinName |String |coin name | |assetCode |String |Currency abbreviation | |coinCode |String |Asset
+Abbreviation | |toAddress |String |Recharge destination address (transfer-in address) | |addressSourceType |String
+|Source address type (on-chain; internal) | |memo |String |For some memo or tag currencies, return memo or tag string |
+|orderType |enum |Business transaction type: deposit-recharge order, withdraw-withdrawal order | |orderStatus |enum
+|Business transaction status: -1-Pending review, 0-In progress, 1-Success, 2-Failed | |orderTimestamp |String |Trade
+creation time (order time) date format | |endTime |Long |Transaction end timestamp (milliseconds) | |amount |String
+|Withdrawal amount value (actual) | |orderAmount |String |Order Amount | |feeCoin |String |FeeCoin | |orderFee |String
+|Amount of handling fee | |transactionHash |String |transaction hash | |blockHeight |String |Block height | |blockHash
+|String |Block Hash | |chainCoin |String |chain currency | |tokenAddress |String |Sub-currency | |timeStamp |Long
+|On-chain timestamp | |transactionStatus |Integer |On-chain transaction status: 1-success on-chain, 1-failed on-chain,
+2-rollback on-chain, 10-block confirmation in progress | |transactionIndex |String |Transaction Index | |fromAddress
+|String |Source Address |
+
+#### Sample request parameters
+
 ```json
 {
-	"amount": 0.001000000000000000,
-	"approveStatus": 0,
-	"assetCode": "ETH",
-	"blockHash": "0x787ceb7fdbf560302b61a9e941c5ac6dbbb8defa6898fd8f6ef63da0474fbb8d",
-	"blockHeight": 11258273,
-	"chainCoin": "ETH",
-	"coinCode": "ETH",
-	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
-	"createTime": 1634634112000,
-	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
-	"del": false,
-	"entryStatus": 1,
-	"fromAddress": "0x1aad273b323cd917128063b0e7a095cf578e65e8",
-	"id": 104,
-	"operStatus": 0,
-	"orderNumber": "O1450386780896362496",
-	"orderStatus": 1,
-	"orderTime": 1634634563327,
-	"orderType": "deposit",
-	"spaceNo": "SP1450344270211842048",
-	"toAddress": "0x5103b0c02dc6e910719cf2a50919e23cadbacacd",
-	"tokenAddress": "-",
-	"tradeType": "default_trade",
-	"transactionFee": 0.000072750000000000,
-	"transactionHash": "0x1ff6569e4a3a9a39b720758e4901426298ab580d11a3867c361d78b900b50501",
-	"transactionIndex": 7,
-	"transactionStatus": 1,
-	"transactionType": "deposit",
-	"transferType": "transfer_out",
-	"updateTime": 1634636452000
+  "amount": 0.009900000000000000,
+  "approveStatus": 0,
+  "assetCode": "ETH",
+  "blockHash": "0x8aa7dab8959cf28a574b15c00412a4a931b06e070f15356a6d56cf5fc28f737d",
+  "blockHeight": 11258093,
+  "coinCode": "ETH",
+  "companyUuid": "6b26671f089b422db88b6da1e7ce3f69",
+  "createTime": 1634629466000,
+  "createUser": "c0ef7dea47724f1ebeb1a89820083ba1",
+  "customerUuid": "c0ef7dea47724f1ebeb1a89820083ba1",
+  "del": false,
+  "feeCoin": "ETH",
+  "fromAddress": "0xfb91a25e3bc90e1ec15e919c3e2a6a06aff2b1ed",
+  "id": 234,
+  "memo": "",
+  "operMemo": "System automatic approval",
+  "operStatus": 2,
+  "operTime": 1634629506000,
+  "operUserNo": "Admin",
+  "orderAmount": 0.010000000000000000,
+  "orderFee": 0.000100000000000000,
+  "orderNumber": "O1450367218171772928",
+  "orderStatus": 1,
+  "orderTime": 1634629465989,
+  "orderType": "withdraw",
+  "spaceNo": "SP1450353836207112192",
+  "toAddress": "0x868d16B704D30713B521C0dA9165AAC0910Ea420",
+  "tradeType": "default_trade",
+  "transactionFee": 0.000241280000000000,
+  "transactionHash": "0x9d62e24e447a46ccd66e21780f3033d3b5e36eb490265aff04d870f2f43abff3",
+  "transactionIndex": 16,
+  "transactionStatus": 1,
+  "updateTime": 1634629542000
 }
 ```
 
-### 充值回滚通知
-描述：当充值订单成功后出现回滚，IV系统会将订单的业务状态和链上状态推送给对接方，
+### Withdrawal rollback notice
 
-当回滚订单状态人工处理好后也重新推送给对接方。对接方收到回滚订单通知后需要进行处理
+**Description**: When a rollback occurs after the withdrawal order is successful, the IV system will push the business
+status and on-chain status of the order to the counterparty.
 
-#### 请求参数
-|名称|类型|描述|
-|--|--|--|
-|custodyOrderId  |String  |托管平台交易唯一ID  |
-|coinCode   |String  |币种简称  |
-|coinName   |String  |币种名称  |
-|assetCode    |String  |币种简称  |
-|coinCode   |String  |资产简称  |
-|toAddress   |String  |充值目标地址（转入地址）  |
-|addressSourceType   |String  |来源地址类型（链上；内部）  |
-|memo   |String  |对于部分memo或tag币种, 返回memo或tag字符串  |
-|orderType   |enum |业务交易类型：deposit-充值订单，withdraw-提币订单  |
-|orderStatus   |enum  |业务交易状态：-1-Pending review，0-In progress，1-Success，2-Failed  |
-|orderTimestamp   |String  |交易创建时间   （订单时间）日期格式  |
-|endTime   |Long |交易结束时间戳（毫秒）  |
-|amount   |String  |提币金额数值 （实际）  |
-|orderAmount   |String  |订单金额  |
-|feeCoin   |String  |手续费币种  |
-|orderFee   |String  |手续费金额  |
-|transactionHash   |String  |交易哈希  |
-|blockHeight   |String  |区块高度  |
-|blockHash   |String  |区块哈希  |
-|chainCoin   |String  |链币种  |
-|tokenAddress   |String  |子币种  |
-|timeStamp   |Long |链上时间戳  |
-|transactionStatus   |Integer  |链上交易状态:1-链上成功，-1-链上失败，2-链上回滚，10-区块确认中  |
-|transactionIndex   |String  |交易索引  |
-|fromAddress   |String  |来源地址  |
+When the rollback order status is manually processed, it will be pushed back to the counterparty. The counterparty needs
+to process after receiving the notification of the rollback order
 
-#### 请求参数样例
+#### Request parameter
+
+|Name|Type|Description| |--|--|--| |custodyOrderId |String |Custody platform transaction unique ID | |coinCode |String
+|Coin abbreviation | |coinName |String |coin name | |assetCode |String |Currency abbreviation | |coinCode |String |Asset
+Abbreviation | |toAddress |String |Recharge destination address (transfer-in address) | |addressSourceType |String
+|Source address type (on-chain; internal) | |memo |String |For some memo or tag currencies, return memo or tag string |
+|orderType |enum |Business transaction type: deposit-recharge order, withdraw-withdrawal order | |orderStatus |enum
+|Business transaction status: -1-Pending review, 0-In progress, 1-Success, 2-Failed | |orderTimestamp |String |Trade
+creation time (order time) date format | |endTime |Long |Transaction end timestamp (milliseconds) | |amount |String
+|Withdrawal amount value (actual) | |orderAmount |String |Order Amount | |feeCoin |String |FeeCoin | |orderFee |String
+|Amount of handling fee | |transactionHash |String |transaction hash | |blockHeight |String |Block height | |blockHash
+|String |Block Hash | |chainCoin |String |chain currency | |tokenAddress |String |Sub-currency | |timeStamp |Long
+|On-chain timestamp | |transactionStatus |Integer |On-chain transaction status: 1-success on-chain, 1-failed on-chain,
+2-rollback on-chain, 10-block confirmation in progress | |transactionIndex |String |Transaction Index | |fromAddress
+|String |Source Address |
+
+#### Sample request parameters
+
 ```json
 {
-	"amount": 1.000000000000000000,
-	"approveStatus": 0,
-	"assetCode": "ETH",
-	"blockHash": "0x174af6b12a8d9e041914102751c27e3dd6d7d43b9dd7ebb55adbc481354d7b11",
-	"blockHeight": 13189073,
-	"chainCoin": "ETH",
-	"coinCode": "ETH",
-	"companyUuid": "6cfc18d2262f4b08aa413bcc92074a37",
-	"createTime": 1628599233000,
-	"customerUuid": "c3c43604b67c4395bbf948a9dd2aaf5b",
-	"del": false,
-	"entryStatus": 0,
-	"fromAddress": "0x4734537B23F023ccacCe02972084dc0102183834",
-	"id": 7,
-	"memo": "memo-test",
-	"operMemo": "",
-	"operStatus": 4,
-	"operUserNo": "admin",
-	"orderNumber": "O1425074584968757248",
-	"orderStatus": 1,
-	"orderTime": 1234567890123,
-	"orderType": "deposit",
-	"spaceNo": "A2w1",
-	"toAddress": "0x4734537B23F023ccacCe02972084dc0102183834",
-	"tokenAddress": "address-test",
-	"tradeType": "default_trade",
-	"transactionFee": 0E-18,
-	"transactionHash": "0x636d54821f9ef6e4332d6d23a6a4f8105aa03c952f645524d5321daafea49556",
-	"transactionIndex": 19,
-	"transactionStatus": 2,
-	"transactionType": "deposit",
-	"transferType": "transfer_out",
-	"updateTime": 1632555476000
+  "amount": 0.000300000000000000,
+  "approveStatus": 0,
+  "assetCode": "ETH",
+  "blockHash": "0x1da7ebb2e6fc1944ee2d1eca06828380ba69faf5a5da2d7bff8da8910626e158",
+  "blockHeight": 11258060,
+  "chainCoin": "ETH",
+  "coinCode": "ETH",
+  "companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+  "createTime": 1634626127000,
+  "createUser": "1a470c5cc8dd405f95dd6b674c8d3660",
+  "customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+  "del": false,
+  "externalOrderId": "LXT123",
+  "feeCoin": "ETH",
+  "fromAddress": "0xfb91a25e3bc90e1ec15e919c3e2a6a06aff2b1ed",
+  "id": 232,
+  "memo": "ee",
+  "operMemo": "Block rollback causes manual processing",
+  "operStatus": 4,
+  "operTime": 1634628246000,
+  "operUserNo": "Admin",
+  "orderAmount": 0.000400000000000000,
+  "orderFee": 0.000100000000000000,
+  "orderNumber": "O1450353213868867584",
+  "orderStatus": 1,
+  "orderTime": 1634626127097,
+  "orderType": "withdraw",
+  "spaceNo": "SP1450305044011286528",
+  "toAddress": "0x9DEE6f0F707e4196Ff1353072382f2db5268D767",
+  "tradeType": "default_trade",
+  "transactionFee": 0.000235300000000000,
+  "transactionHash": "0xc92b32d7914e0bd24cc01c94c3d76b5fb285ecd57222c830d1a70efd53559ad6",
+  "transactionIndex": 15,
+  "transactionStatus": "-1/0/1/2",
+  "updateTime": 1634633173000
 }
 ```
 
-### 充值未确认通知
-描述：对于交易进行中的消息，IV系统只会推送一次，不会依赖对接方返回结果重复推送。
+### Final notice of top-up
 
-获取交易成功前的中间状态（确认数变化），您可以在 https://shimo.im/docs/qXDppDpqvTC9PYgX#anchor-Ad9P 获取区块高度接口请求。
+Description: For the message of successful recharge transaction, the IV system pushes the strategy of at least one
+success. Push recharge orders include on-chain orders and internal orders.
 
-#### 请求参数
-|名称|类型|描述|
-|--|--|--|
-|custodyOrderId  |String  |托管平台交易唯一ID  |
-|coinCode   |String  |币种简称  |
-|coinName   |String  |币种名称  |
-|assetCode    |String  |币种简称  |
-|coinCode   |String  |资产简称  |
-|toAddress   |String  |充值目标地址（转入地址）  |
-|addressSourceType   |String  |来源地址类型（链上；内部）  |
-|memo   |String  |对于部分memo或tag币种, 返回memo或tag字符串  |
-|orderType   |enum |业务交易类型：deposit-充值订单，withdraw-提币订单  |
-|orderStatus   |enum  |业务交易状态：-1-Pending review，0-In progress，1-Success，2-Failed  |
-|orderTimestamp   |String  |交易创建时间   （订单时间）日期格式  |
-|endTime   |Long |交易结束时间戳（毫秒）  |
-|amount   |String  |提币金额数值 （实际）  |
-|orderAmount   |String  |订单金额  |
-|feeCoin   |String  |手续费币种  |
-|orderFee   |String  |手续费金额  |
-|transactionHash   |String  |交易哈希  |
-|blockHeight   |String  |区块高度  |
-|blockHash   |String  |区块哈希  |
-|chainCoin   |String  |链币种  |
-|tokenAddress   |String  |子币种  |
-|timeStamp   |Long |链上时间戳  |
-|transactionStatus   |Integer  |链上交易状态:1-链上成功，-1-链上失败，2-链上回滚，10-区块确认中  |
-|transactionIndex   |String  |交易索引  |
-|fromAddress   |String  |来源地址  |
+When the docking party receives the notification from the IV system, it needs to call the IV transaction query interface
+according to the specific Id field in it to confirm the correctness of the transaction, and it cannot rely on the
+notification interface for in and out of accounts.
 
-#### 请求参数样例
+#### Request parameter
+
+|Name|Type|Description| |--|--|--| |custodyOrderId |String |Custody platform transaction unique ID | |coinCode |String
+|Coin abbreviation | |coinName |String |coin name | |assetCode |String |Currency abbreviation | |coinCode |String |Asset
+Abbreviation | |toAddress |String |Recharge destination address (transfer-in address) | |addressSourceType |String
+|Source address type (on-chain; internal) | |memo |String |For some memo or tag currencies, return memo or tag string |
+|orderType |enum |Business transaction type: deposit-recharge order, withdraw-withdrawal order | |orderStatus |enum
+|Business transaction status: -1-Pending review, 0-In progress, 1-Success, 2-Failed | |orderTimestamp |String |Trade
+creation time (order time) date format | |endTime |Long |Transaction end timestamp (milliseconds) | |amount |String
+|Withdrawal amount value (actual) | |orderAmount |String |Order Amount | |feeCoin |String |FeeCoin | |orderFee |String
+|Amount of handling fee | |transactionHash |String |transaction hash | |blockHeight |String |Block height | |blockHash
+|String |Block Hash | |chainCoin |String |chain currency | |tokenAddress |String |Sub-currency | |timeStamp |Long
+|On-chain timestamp | |transactionStatus |Integer |On-chain transaction status: 1-success on-chain, 1-failed on-chain,
+2-rollback on-chain, 10-block confirmation in progress | |transactionIndex |String |Transaction Index | |fromAddress
+|String |Source Address |
+
+#### Sample request parameters
+
 ```json
 {
-	"amount": 0.001000000000000000,
-	"approveStatus": 0,
-	"assetCode": "ETH",
-	"blockHash": "0x787ceb7fdbf560302b61a9e941c5ac6dbbb8defa6898fd8f6ef63da0474fbb8d",
-	"blockHeight": 11258273,
-	"chainCoin": "ETH",
-	"coinCode": "ETH",
-	"companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
-	"customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
-	"entryStatus": 0,
-	"fromAddress": "0x1aad273b323cd917128063b0e7a095cf578e65e8",
-	"id": 104,
-	"operStatus": 0,
-	"orderNumber": "O1450386780896362496",
-	"orderStatus": 0,
-	"orderTime": 1634634563327,
-	"orderType": "deposit",
-	"spaceNo": "SP1450344270211842048",
-	"toAddress": "0x5103b0c02dc6e910719cf2a50919e23cadbacacd",
-	"tokenAddress": "-",
-	"tradeType": "default_trade",
-	"transactionFee": 0.000072750000000000,
-	"transactionHash": "0x1ff6569e4a3a9a39b720758e4901426298ab580d11a3867c361d78b900b50501",
-	"transactionIndex": 7,
-	"transactionStatus": 1,
-	"transactionType": "deposit"
+  "amount": 0.001000000000000000,
+  "approveStatus": 0,
+  "assetCode": "ETH",
+  "blockHash": "0x787ceb7fdbf560302b61a9e941c5ac6dbbb8defa6898fd8f6ef63da0474fbb8d",
+  "blockHeight": 11258273,
+  "chainCoin": "ETH",
+  "coinCode": "ETH",
+  "companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+  "createTime": 1634634112000,
+  "customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+  "del": false,
+  "entryStatus": 1,
+  "fromAddress": "0x1aad273b323cd917128063b0e7a095cf578e65e8",
+  "id": 104,
+  "operStatus": 0,
+  "orderNumber": "O1450386780896362496",
+  "orderStatus": 1,
+  "orderTime": 1634634563327,
+  "orderType": "deposit",
+  "spaceNo": "SP1450344270211842048",
+  "toAddress": "0x5103b0c02dc6e910719cf2a50919e23cadbacacd",
+  "tokenAddress": "-",
+  "tradeType": "default_trade",
+  "transactionFee": 0.000072750000000000,
+  "transactionHash": "0x1ff6569e4a3a9a39b720758e4901426298ab580d11a3867c361d78b900b50501",
+  "transactionIndex": 7,
+  "transactionStatus": 1,
+  "transactionType": "deposit",
+  "transferType": "transfer_out",
+  "updateTime": 1634636452000
 }
 ```
 
-### 请求返回结果
-**网络通讯成功标识- 200**
-其余均为失败
+### Recharge rollback notification
 
-**业务成功标识**
-|名称|类型|描述|
-|--|--|--|
-|result  |String  |返回成功  |
+Description: When the recharge order is successfully rolled back, the IV system will push the business status and
+on-chain status of the order to the counterparty.
+
+When the rollback order status is manually processed, it will be pushed back to the counterparty. The counterparty needs
+to process after receiving the notification of the rollback order
+
+#### Request parameter
+
+|Name|Type|Description| |--|--|--| |custodyOrderId |String |Custody platform transaction unique ID | |coinCode |String
+|Coin abbreviation | |coinName |String |coin name | |assetCode |String |Currency abbreviation | |coinCode |String |Asset
+Abbreviation | |toAddress |String |Recharge destination address (transfer-in address) | |addressSourceType |String
+|Source address type (on-chain; internal) | |memo |String |For some memo or tag currencies, return memo or tag string |
+|orderType |enum |Business transaction type: deposit-recharge order, withdraw-withdrawal order | |orderStatus |enum
+|Business transaction status: -1-Pending review, 0-In progress, 1-Success, 2-Failed | |orderTimestamp |String |Trade
+creation time (order time) date format | |endTime |Long |Transaction end timestamp (milliseconds) | |amount |String
+|Withdrawal amount value (actual) | |orderAmount |String |Order Amount | |feeCoin |String |FeeCoin | |orderFee |String
+|Amount of handling fee | |transactionHash |String |transaction hash | |blockHeight |String |Block height | |blockHash
+|String |Block Hash | |chainCoin |String |chain currency | |tokenAddress |String |Sub-currency | |timeStamp |Long
+|On-chain timestamp | |transactionStatus |Integer |On-chain transaction status: 1-success on-chain, 1-failed on-chain,
+2-rollback on-chain, 10-block confirmation in progress | |transactionIndex |String |Transaction Index | |fromAddress
+|String |Source Address |
+
+#### Sample request parameters
+
+```json
+{
+  "amount": 1.000000000000000000,
+  "approveStatus": 0,
+  "assetCode": "ETH",
+  "blockHash": "0x174af6b12a8d9e041914102751c27e3dd6d7d43b9dd7ebb55adbc481354d7b11",
+  "blockHeight": 13189073,
+  "chainCoin": "ETH",
+  "coinCode": "ETH",
+  "companyUuid": "6cfc18d2262f4b08aa413bcc92074a37",
+  "createTime": 1628599233000,
+  "customerUuid": "c3c43604b67c4395bbf948a9dd2aaf5b",
+  "del": false,
+  "entryStatus": 0,
+  "fromAddress": "0x4734537B23F023ccacCe02972084dc0102183834",
+  "id": 7,
+  "memo": "memo-test",
+  "operMemo": "",
+  "operStatus": 4,
+  "operUserNo": "admin",
+  "orderNumber": "O1425074584968757248",
+  "orderStatus": 1,
+  "orderTime": 1234567890123,
+  "orderType": "deposit",
+  "spaceNo": "A2w1",
+  "toAddress": "0x4734537B23F023ccacCe02972084dc0102183834",
+  "tokenAddress": "address-test",
+  "tradeType": "default_trade",
+  "transactionFee": 0E-18,
+  "transactionHash": "0x636d54821f9ef6e4332d6d23a6a4f8105aa03c952f645524d5321daafea49556",
+  "transactionIndex": 19,
+  "transactionStatus": 2,
+  "transactionType": "deposit",
+  "transferType": "transfer_out",
+  "updateTime": 1632555476000
+}
+```
+
+### Recharge unconfirmed notification
+
+Description: For messages in progress, the IV system will only push once, and will not rely on the counterparty to
+return results for repeated pushes.
+
+To get the intermediate status (change in the number of confirmations) before the transaction is successful, you can get
+the block height interface request at https://shimo.im/docs/qXDppDpqvTC9PYgX#anchor-Ad9P.
+
+#### Request parameter
+
+|Name|Type|Description| |--|--|--| |custodyOrderId |String |Custody platform transaction unique ID | |coinCode |String
+|Coin abbreviation | |coinName |String |coin name | |assetCode |String |Currency abbreviation | |coinCode |String |Asset
+Abbreviation | |toAddress |String |Recharge destination address (transfer-in address) | |addressSourceType |String
+|Source address type (on-chain; internal) | |memo |String |For some memo or tag currencies, return memo or tag string |
+|orderType |enum |Business transaction type: deposit-recharge order, withdraw-withdrawal order | |orderStatus |enum
+|Business transaction status: -1-Pending review, 0-In progress, 1-Success, 2-Failed | |orderTimestamp |String |Trade
+creation time (order time) date format | |endTime |Long |Transaction end timestamp (milliseconds) | |amount |String
+|Withdrawal amount value (actual) | |orderAmount |String |Order Amount | |feeCoin |String |FeeCoin | |orderFee |String
+|Amount of handling fee | |transactionHash |String |transaction hash | |blockHeight |String |Block height | |blockHash
+|String |Block Hash | |chainCoin |String |chain currency | |tokenAddress |String |Sub-currency | |timeStamp |Long
+|On-chain timestamp | |transactionStatus |Integer |On-chain transaction status: 1-success on-chain, 1-failed on-chain,
+2-rollback on-chain, 10-block confirmation in progress | |transactionIndex |String |Transaction Index | |fromAddress
+|String |Source Address |
+
+#### Sample request parameters
+
+```json
+{
+  "amount": 0.001000000000000000,
+  "approveStatus": 0,
+  "assetCode": "ETH",
+  "blockHash": "0x787ceb7fdbf560302b61a9e941c5ac6dbbb8defa6898fd8f6ef63da0474fbb8d",
+  "blockHeight": 11258273,
+  "chainCoin": "ETH",
+  "coinCode": "ETH",
+  "companyUuid": "4e26c571fcd442a18c83b7b2089412c0",
+  "customerUuid": "1a470c5cc8dd405f95dd6b674c8d3660",
+  "entryStatus": 0,
+  "fromAddress": "0x1aad273b323cd917128063b0e7a095cf578e65e8",
+  "id": 104,
+  "operStatus": 0,
+  "orderNumber": "O1450386780896362496",
+  "orderStatus": 0,
+  "orderTime": 1634634563327,
+  "orderType": "deposit",
+  "spaceNo": "SP1450344270211842048",
+  "toAddress": "0x5103b0c02dc6e910719cf2a50919e23cadbacacd",
+  "tokenAddress": "-",
+  "tradeType": "default_trade",
+  "transactionFee": 0.000072750000000000,
+  "transactionHash": "0x1ff6569e4a3a9a39b720758e4901426298ab580d11a3867c361d78b900b50501",
+  "transactionIndex": 7,
+  "transactionStatus": 1,
+  "transactionType": "deposit"
+}
+```
+
+### Request to return results
+
+**Network communication success mark-200**
+The rest are failures
+
+**Business Success Logo**
+|Name|Type|Description| |--|--|--| |result |String |Return success |
 
 ```
 {
@@ -517,11 +476,8 @@
 }
 ```
 
-**业务失败标识**
-|名称|类型|描述|
-|--|--|--|
-|error |String  |返回失败  |
-|message |String  |失败原因  |
+**Business failure indicator**
+|Name|Type|Description| |--|--|--| |error |String |Returns failed | |message |String |Failure Reason |
 
 ```
 {
@@ -530,28 +486,26 @@
 }
 ```
 
-### 使用示例
-目前平台仅支持POST方法访问
+### Usage example
+
+Currently the platform only supports POST method access
 
 ```
 @RestController
 @RequestMapping("open")
 public class OpenBackControlle {
-    // 假设平台生成公钥如下
+    // Suppose the platform generates the public key as follows
     public static final String PUBLICKEY = "MIIBIjANBgkqhkiG9w0BA.......";
-    
+  
     @PostMapping("/test")
     public void message(@RequestHeader String timeStamp,@RequestHeader String sign,@RequestBody String message){
-        // 验证签名--timeStamp：时间戳，sing为签名，message：json字符串
+        // Verify the signature--timeStamp: timestamp, sing is the signature, message: json string
         Boolean result = SignUtils.verifySign(message,sign,PUBLICKEY);
-        System.out.println("验签结果:"+result);
-        // 下面执行业务逻辑即可
+        System.out.println("Verification result:"+result);
+        // The business logic can be executed below
     }
 }
 ```
 
-2.根据上方示例可得访问的路劲：https：//域名/open/test
-将其放入回调请求地址即可
-
-
-
+2.According to the example above, you can get access to the road King: https://domain name/open/test Put it in the
+callback request address
