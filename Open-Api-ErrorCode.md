@@ -5,13 +5,13 @@ When an error occurs in invault, it will return the data in a unified format to 
 ## Business error code
 |error code|Meaning interpretation|
 |:----|:----|
-|02004|timeStamp Parameter is missing|
-|02005|keyStr Parameter is missing|
-|02006|keyStr parameter binding key does not exist|
+|02004|TimeStamp Parameter is missing|
+|02005|KeyStr Parameter is missing|
+|02006|KeyStr parameter binding key does not exist|
 |02007|Signature headers miss|
 |02008|Signature verify fail|
 |02009|Unable to get the requester ip address|
-|02010|ip whitelist restriction|
+|02010|Ip whitelist restriction|
 |02011|Decryption failed|
 |02012|Does not conform to the JSON-RPC parameter specification|
 |02013|The method access ID is wrong|
