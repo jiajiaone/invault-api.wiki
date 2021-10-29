@@ -1,12 +1,12 @@
 1. Welcome to the invault-api wiki!
 
-# 对接流程说明
-1. **生成密钥**，详情可见密钥生成说明
-2. **请求数据加签**，详情可见签名算法-RSA
-3. 其中数据需要符合JSON-RPC 2.0规范
-4. **申请Api-key且绑定生成密钥中的公钥**
-5. 依照请求说明及接口详情说明访问接口
-6. 对接访问接口顺序，详情可见交易时序图
+# Description of docking process
+1. **Generate key**，See the key generation instructions for details
+2. **Request data endorsement**， see the signature algorithm-RSA
+3. The data needs to comply with the JSON-RPC 2.0 specification
+4. **Apply for Api-key and bind the public key in the generated key**
+5. Follow the request instructions and interface details to access the interface
+6. Docking access interface sequence, see transaction sequence diagram for details
 
 # 密钥生成说明
 为了保证账户及资产安全，请求接口参数需要使用签名手段保证安全，
