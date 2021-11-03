@@ -104,9 +104,9 @@ public class ApplyDemo {
 
 # 交易时序图
 ## 充值流程
-![](https://uploader.shimo.im/f/5fNhv9ZPZPYnPABR.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzMTYwMzIsImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzE1NzMyLCJ1c2VySWQiOjcwNjg4NDI1fQ.tG5CjwgBkWWER8wQRaxrCA_r7HIJoqQngOBQXK1m0iA)
+[![image.png](https://i.postimg.cc/k5zgVpwk/image.png)](https://postimg.cc/VS98p4xR)
 
 ## 提币流程
-![](https://uploader.shimo.im/f/3TPXJSLZxFtqELja.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzUzOTEwMDksImciOiJxWERwcERwcXZUQzlQWWdYIiwiaWF0IjoxNjM1MzkwNzA5LCJ1c2VySWQiOjcwNjg4NDI1fQ.FwBamfxULEuS0jmvTCKj2vfeC6Axvu0HFLno5REeGdA)
+[![image.png](https://i.postimg.cc/v8WZBXnN/image.png)](https://postimg.cc/G9mCgFqF)
 
 
