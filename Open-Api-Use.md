@@ -109,6 +109,6 @@ public class ApplyDemo {
 [![image.png](https://i.postimg.cc/cLdgZ25h/image.png)](https://postimg.cc/sv0D46zG)
 
 ## Withdrawal process
-![](https://uploader.shimo.im/f/CSkgtHEhpIkq1xk5.png!thumbnail?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhY2Nlc3NfcmVzb3VyY2UiLCJleHAiOjE2MzU0ODk1OTMsImciOiJXZ2NKeEhxZEpoM3Y4ZHc5IiwiaWF0IjoxNjM1NDg5MjkzLCJ1c2VySWQiOjcwNjg4NDI1fQ.zq2Xo9pjYADLR7UHBtymrwsE-RGRKDXtO2vpGAlk-go)
+[![image.png](https://i.postimg.cc/9FY0x1F7/image.png)](https://postimg.cc/nCMnr4mF)
 
 
