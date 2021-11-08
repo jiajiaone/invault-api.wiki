@@ -1092,7 +1092,7 @@ body参数
 |addressSourceType|String|来源地址类型（链上；内部）|
 |memo|String|对于部分memo或tag币种, 返回memo或tag字符串|
 |orderType|enum（deposit / withdraw）|业务交易类型：<br>deposit-充值订单<br>withdraw-提币订单|
-|orderStatus|enum(-1,0,1,2)|业务交易状态：<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
+|orderStatus|enum(-1,0,1,2)|充值业务交易状态：<br>0-In progress<br>1-Success<br>2-Failed<br><br>提币业务交易状态：<br>-2-To be confirmed<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed<br>|
 |orderTimestamp|String|交易创建时间   （订单时间）日期格式日期格式|
 |endTime|Long|交易结束时间戳（毫秒）|
 |amount|String|充值金额数值 （链上精度）|
@@ -1201,7 +1201,7 @@ body参数
 |addressSourceType|String|来源地址类型（链上；内部）|
 |memo|String|对于部分memo或tag币种, 返回memo或tag字符串|
 |orderType|enum（deposit / withdraw）|业务交易类型：<br>deposit-充值订单<br>withdraw-提币订单|
-|orderStatus|enum(-1,0,1,2)|业务交易状态：<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
+|orderStatus|enum(-1,0,1,2)|充值业务交易状态：<br>0-In progress<br>1-Success<br>2-Failed<br><br>提币业务交易状态：<br>-2-To be confirmed<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed<br>|
 |orderTimestamp|String|交易创建时间   （订单时间）日期格式日期格式|
 |endTime|Long|交易结束时间戳（毫秒）|
 |amount|String|实际金额数值 （链上精度）|
@@ -1291,7 +1291,7 @@ body参数
 |addressSourceType|String|来源地址类型（链上；内部）|
 |memo|String|对于部分memo或tag币种, 返回memo或tag字符串|
 |orderType|enum（deposit / withdraw）|业务交易类型：<br>deposit-充值订单<br>withdraw-提币订单|
-|orderStatus|enum(-1,0,1,2)|业务交易状态|
+|orderStatus|enum(-1,0,1,2)|充值业务交易状态：<br>0-In progress<br>1-Success<br>2-Failed<br><br>提币业务交易状态：<br>-2-To be confirmed<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed<br>|
 |orderTimestamp|String|交易创建时间   （订单时间）日期格式|
 |endTime|Long|交易结束时间戳（毫秒）|
 |amount|String|实际金额数值 （链上精度）|
@@ -1430,17 +1430,7 @@ body参数
 |    |String|来源地址类型（链上；内部）|
 |memo|String|对于部分memo或tag币种, 返回memo或tag字符串|
 |orderType|enum|业务交易类型：<br>deposit-充值订单<br>withdraw-提币订单|
-|orderStatus|enum|充值业务交易状态：
-0-In progress
-1-Success
-2-Failed
-
-提币业务交易状态：
--2-To be confirmed
--1-Pending review
-0-In progress
-1-Success
-2-Failed|
+|orderStatus|enum|充值业务交易状态：<br>0-In progress<br>1-Success<br>2-Failed<br><br>提币业务交易状态：<br>-2-To be confirmed<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed<br>|
 |orderTimestamp|String|交易创建时间   （订单时间）日期格式|
 |amount|String|充值金额数值 （链上精度）|
 |orderAmount|String|订单金额(仅提币订单)|
@@ -1525,7 +1515,7 @@ body参数
 |addressSourceType|String|来源地址类型（链上；内部）|
 |memo|String|对于部分memo或tag币种, 返回memo或tag字符串|
 |orderType|enum（deposit / withdraw）|业务交易类型：<br>deposit-充值订单<br>withdraw-提币订单|
-|orderStatus|enum(-1,0,1,2)|业务交易状态：<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed|
+|orderStatus|enum(-1,0,1,2)|充值业务交易状态：<br>0-In progress<br>1-Success<br>2-Failed<br><br>提币业务交易状态：<br>-2-To be confirmed<br>-1-Pending review<br>0-In progress<br>1-Success<br>2-Failed<br>|
 |orderTimestamp|String|交易创建时间   （订单时间）日期格式时间格式|
 |endTime|Long|交易结束时间戳（毫秒）|
 |amount|String|实际金额数值 （链上精度）|
